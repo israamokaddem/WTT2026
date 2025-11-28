@@ -1,4 +1,15 @@
---------------------- TABLE JOUEUR ---------------------
+DROP TABLE IF EXISTS P17_Score_MatchSimple;
+DROP TABLE IF EXISTS P17_Score_MatchDouble;
+
+# Suppression des tables de matchs
+DROP TABLE IF EXISTS P17_MatchSimple;
+DROP TABLE IF EXISTS P17_MatchDouble;
+
+# Suppression des tables principales
+DROP TABLE IF EXISTS P17_Tournoi;
+DROP TABLE IF EXISTS P17_Joueur;
+
+# --------------------- TABLE JOUEUR ---------------------
 CREATE TABLE P17_Joueur(
     IdJoueur INT AUTO_INCREMENT PRIMARY KEY,
     Jnom VARCHAR(50) NOT NULL,
@@ -7,7 +18,7 @@ CREATE TABLE P17_Joueur(
     Jsexe ENUM('F','H') NOT NULL
 );
 
---------------------- TABLE TOURNOI ---------------------
+# --------------------- TABLE TOURNOI ---------------------
 CREATE TABLE P17_Tournoi(
     IdTournoi INT AUTO_INCREMENT PRIMARY KEY,
     Tnom VARCHAR(50) NOT NULL,
@@ -17,7 +28,7 @@ CREATE TABLE P17_Tournoi(
     DateFin DATE NOT NULL
 );
 
---------------------- TABLE MATCH SIMPLE ---------------------
+# --------------------- TABLE MATCH SIMPLE ---------------------
 CREATE TABLE P17_MatchSimple(
     IdMatch INT AUTO_INCREMENT PRIMARY KEY,
     IdTournoi INT NOT NULL,
@@ -32,7 +43,7 @@ CREATE TABLE P17_MatchSimple(
     FOREIGN KEY (IdJ2) REFERENCES P17_Joueur(IdJoueur) ON DELETE CASCADE
 );
 
---------------------- TABLE MATCH DOUBLE ---------------------
+# --------------------- TABLE MATCH DOUBLE ---------------------
 CREATE TABLE P17_MatchDouble(
     IdMatch INT AUTO_INCREMENT PRIMARY KEY,
     IdTournoi INT NOT NULL,
@@ -51,30 +62,30 @@ CREATE TABLE P17_MatchDouble(
     FOREIGN KEY (IdJoueurB2) REFERENCES P17_Joueur(IdJoueur) ON DELETE CASCADE
 );
 
---------------------- TABLE SCORE MATCH SIMPLE ---------------------
+# --------------------- TABLE SCORE MATCH SIMPLE ---------------------
 CREATE TABLE P17_Score_MatchSimple(
     IdMatch INT PRIMARY KEY,
 
-    ScoreJ1Set1 INT NOT NULL CHECK (ScoreJ1Set1 <= 11),
-    ScoreJ2Set1 INT NOT NULL CHECK (ScoreJ2Set1 <= 11),
+    ScoreJ1Set1 INT NOT NULL,
+    ScoreJ2Set1 INT NOT NULL,
 
-    ScoreJ1Set2 INT NOT NULL CHECK (ScoreJ1Set2 <= 11),
-    ScoreJ2Set2 INT NOT NULL CHECK (ScoreJ2Set2 <= 11),
+    ScoreJ1Set2 INT NOT NULL,
+    ScoreJ2Set2 INT NOT NULL,
 
-    ScoreJ1Set3 INT NOT NULL CHECK (ScoreJ1Set3 <= 11),
-    ScoreJ2Set3 INT NOT NULL CHECK (ScoreJ2Set3 <= 11),
+    ScoreJ1Set3 INT NOT NULL,
+    ScoreJ2Set3 INT NOT NULL,
 
-    ScoreJ1Set4 INT CHECK (ScoreJ1Set4 <= 11),
-    ScoreJ2Set4 INT CHECK (ScoreJ2Set4 <= 11),
+    ScoreJ1Set4 INT,
+    ScoreJ2Set4 INT,
 
-    ScoreJ1Set5 INT CHECK (ScoreJ1Set5 <= 11),
-    ScoreJ2Set5 INT CHECK (ScoreJ2Set5 <= 11),
+    ScoreJ1Set5 INT,
+    ScoreJ2Set5 INT,
 
-    ScoreJ1Set6 INT CHECK (ScoreJ1Set6 <= 11),
-    ScoreJ2Set6 INT CHECK (ScoreJ2Set6 <= 11),
+    ScoreJ1Set6 INT,
+    ScoreJ2Set6 INT,
 
-    ScoreJ1Set7 INT CHECK (ScoreJ1Set7 <= 11),
-    ScoreJ2Set7 INT CHECK (ScoreJ2Set7 <= 11),
+    ScoreJ1Set7 INT,
+    ScoreJ2Set7 INT,
 
     ScoreFinalJ1 INT NOT NULL,
     ScoreFinalJ2 INT NOT NULL,
@@ -82,30 +93,30 @@ CREATE TABLE P17_Score_MatchSimple(
     FOREIGN KEY (IdMatch) REFERENCES P17_MatchSimple(IdMatch) ON DELETE CASCADE
 );
 
---------------------- TABLE SCORE MATCH DOUBLE ---------------------
+# --------------------- TABLE SCORE MATCH DOUBLE (SANS CHECK) ---------------------
 CREATE TABLE P17_Score_MatchDouble(
     IdMatch INT PRIMARY KEY,
 
-    ScoreEquipeASet1 INT NOT NULL CHECK (ScoreEquipeASet1 <= 11),
-    ScoreEquipeBSet1 INT NOT NULL CHECK (ScoreEquipeBSet1 <= 11),
+    ScoreEquipeASet1 INT NOT NULL,
+    ScoreEquipeBSet1 INT NOT NULL,
 
-    ScoreEquipeASet2 INT NOT NULL CHECK (ScoreEquipeASet2 <= 11),
-    ScoreEquipeBSet2 INT NOT NULL CHECK (ScoreEquipeBSet2 <= 11),
+    ScoreEquipeASet2 INT NOT NULL,
+    ScoreEquipeBSet2 INT NOT NULL,
 
-    ScoreEquipeASet3 INT NOT NULL CHECK (ScoreEquipeASet3 <= 11),
-    ScoreEquipeBSet3 INT NOT NULL CHECK (ScoreEquipeBSet3 <= 11),
+    ScoreEquipeASet3 INT NOT NULL,
+    ScoreEquipeBSet3 INT NOT NULL,
 
-    ScoreEquipeASet4 INT CHECK (ScoreEquipeASet4 <= 11),
-    ScoreEquipeBSet4 INT CHECK (ScoreEquipeBSet4 <= 11),
+    ScoreEquipeASet4 INT,
+    ScoreEquipeBSet4 INT,
 
-    ScoreEquipeASet5 INT CHECK (ScoreEquipeASet5 <= 11),
-    ScoreEquipeBSet5 INT CHECK (ScoreEquipeBSet5 <= 11),
+    ScoreEquipeASet5 INT,
+    ScoreEquipeBSet5 INT,
 
-    ScoreEquipeASet6 INT CHECK (ScoreEquipeASet6 <= 11),
-    ScoreEquipeBSet6 INT CHECK (ScoreEquipeBSet6 <= 11),
+    ScoreEquipeASet6 INT,
+    ScoreEquipeBSet6 INT,
 
-    ScoreEquipeASet7 INT CHECK (ScoreEquipeASet7 <= 11),
-    ScoreEquipeBSet7 INT CHECK (ScoreEquipeBSet7 <= 11),
+    ScoreEquipeASet7 INT,
+    ScoreEquipeBSet7 INT,
 
     ScoreFinalEquipeA INT NOT NULL,
     ScoreFinalEquipeB INT NOT NULL,
