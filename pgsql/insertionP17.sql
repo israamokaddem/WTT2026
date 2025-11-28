@@ -135,13 +135,61 @@ INSERT INTO P17_MatchSimple (IdTournoi, IdJ1, IdJ2, scoreJ1, scoreJ2, MatchCateg
 -- Le tournoi WTT Star Contender Muscat 2025 est exclu car il n'est pas encore terminé.
 
 INSERT INTO P17_MatchDouble (IdTournoi, IdJoueurA1, IdJoueurA2, IdJoueurB1, IdJoueurB2, scoreEquipeA, scoreEquipeB, MatchCategorie) VALUES
--- WTT Star Contender Doha 2025 (IdTournoi: 1)
+-- WTT Star Contender Doha 2025
 (1, 41, 49, 45, 46, 3, 1, 'DH'), -- Wang Chuqin/Liang Jingkun (V) vs Xiang Peng/Xu Yingbin
 (1, 42, 57, 43, 68, 3, 2, 'DF'), -- Wang Manyu/Chen Meng (V) vs Wang Yidi/Qian Tianyi
 (1, 41, 39, 52, 59, 3, 0, 'DM'), -- Wang Chuqin/Sun Yingsha (V) vs Lin Yun-Ju/Shin Yubin
 
--- WTT Contender Muscat 2025 (IdTournoi: 2)
+-- WTT Contender Muscat 2025 
 (2, 54, 16, 12, 55, 3, 0, 'DH'), -- Franziska/Dang Qiu (V) vs Duda/Lind
 (2, 60, 33, 21, 34, 3, 1, 'DF'), -- Ito/Harimoto Miwa (V) vs Hayata/Kihara
 (2, 11, 71, 70, 59, 3, 2, 'DM'), -- An Jae-hyun/Jeon Jihee (V) vs Cho Daeseong/Shin Yubin
 
+-- WTT Champions Chongqing 2025 (IdTournoi: 4)
+-- Les tournois Champions ne comportent généralement pas de doubles.
+
+-- WTT Star Contender Chennai 2025 (IdTournoi: 5)
+(5, 45, 46, 56, 67, 3, 2, 'DH'), -- Xiang Peng/Xu Yingbin (V) vs Togami/Liu Dingshuo
+(5, 58, 69, 28, 37, 3, 1, 'DF'), -- Chen Xingtong/Chen Ke (V) vs Kuai Man/Shi Xunyao
+(5, 49, 34, 46, 47, 3, 0, 'DM'), -- Liang Jingkun/Kihara (V) vs Xu Yingbin/Zhu Yuling
+
+-- WTT Champions Incheon 2025 (IdTournoi: 6)
+-- Les tournois Champions ne comportent généralement pas de doubles.
+
+-- WTT Contender Taiyuan 2025 (IdTournoi: 7)
+(7, 45, 46, 23, 56, 3, 1, 'DH'), -- Xiang Peng/Xu Yingbin (V) vs Shinozuka/Togami
+(7, 37, 69, 24, 25, 3, 2, 'DF'), -- Shi Xunyao/Chen Ke (V) vs Sato/Hashimoto
+(7, 52, 68, 46, 47, 3, 1, 'DM'), -- Lin Yun-Ju/Qian Tianyi (V) vs Xu Yingbin/Zhu Yuling
+
+-- WTT Contender Tunis 2025 (IdTournoi: 8)
+(8, 18, 50, 51, 72, 3, 1, 'DH'), -- Lebrun F./Lebrun A. (V) vs Gauzy/Kubik
+(8, 61, 62, 63, 73, 3, 0, 'DF'), -- Pavade/Yuan (V) vs Winter/Wang Abe
+(8, 18, 61, 50, 62, 3, 2, 'DM'), -- Lebrun F./Pavade (V) vs Lebrun A./Yuan
+
+-- WTT Contender Zagreb 2025 (IdTournoi: 9)
+(9, 12, 54, 40, 27, 3, 1, 'DH'), -- Duda/Franziska (V) vs Moregard/Karlsson
+(9, 21, 33, 42, 58, 3, 2, 'DF'), -- Hayata/Harimoto M. (V) vs Wang Manyu/Chen Xingtong
+(9, 16, 63, 54, 69, 3, 0, 'DM'), -- Dang Qiu/Winter (V) vs Franziska/Chen Ke
+
+-- WTT Star Contender Ljubljana 2025 (IdTournoi: 10)
+(10, 41, 49, 52, 26, 3, 0, 'DH'), -- Wang Chuqin/Liang Jingkun (V) vs Lin Yun-Ju/Calderano
+(10, 42, 57, 58, 68, 3, 1, 'DF'), -- Wang Manyu/Chen Meng (V) vs Chen Xingtong/Qian Tianyi
+(10, 41, 39, 49, 34, 3, 1, 'DM'), -- Wang Chuqin/Sun Yingsha (V) vs Liang Jingkun/Kihara
+
+-- WTT Star Contender Foz do Iguaçu 2025 (IdTournoi: 11)
+(11, 26, 50, 51, 55, 3, 1, 'DH'), -- Calderano/Lebrun A. (V) vs Gauzy/Lind
+(11, 64, 65, 17, 32, 3, 0, 'DF'), -- Takahashi/Diaz (V) vs Chitale/Shah
+(11, 26, 64, 40, 63, 3, 2, 'DM'), -- Calderano/Takahashi (V) vs Moregard/Winter
+
+-- WTT Champions Yokohama 2025 (IdTournoi: 12)
+-- Les tournois Champions ne comportent généralement pas de doubles.
+
+-- WTT Champions Macao 2025 (IdTournoi: 13)
+-- Les tournois Champions ne comportent généralement pas de doubles.
+
+-- WTT Champions Frankfurt 2025 (IdTournoi: 14)
+-- Les tournois Champions ne comportent généralement pas de doubles.
+
+-- WTT Champions Montpellier 2025 (IdTournoi: 15)
+-- Les tournois Champions ne comportent généralement pas de doubles.
+;

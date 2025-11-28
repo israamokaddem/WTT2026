@@ -8,7 +8,7 @@ CREATE TABLE P17_Joueur(
 );
 
 CREATE TABLE P17_TOURNOI(
-    IdTournoi INT AUTO INCREMENT PRIMARY KEY ,
+    IdTournoi Int PRIMARY KEY ,
     Tnom varchar NOT NULL,
     Tlieu VARCHAR NOT NULL,
     Tville VARCHAR NOT NULL,
@@ -18,7 +18,7 @@ CREATE TABLE P17_TOURNOI(
 );
 
 CREATE TABLE P17_MatchSimple(
-    IdMatch SERIAL PRIMARY KEY,
+    IdMatch INT PRIMARY KEY,
     IdTournoi INT NOT NULL,
     IdJ1 INT NOT NULL,
   IdJ2 INT NOT NULL,
@@ -42,7 +42,7 @@ CREATE TABLE P17_MatchDouble(
     IdJoueurB2 INT NOT NULL,
     scoreEquipeA INT NOT NULL,
     scoreEquipeB INT NOT NULL,
-    MatchCategorie varchar NOT NULL
+    MatchCategorie VARCHAR ENUM('DH','DF','DM') NOT NULL
   
   FOREIGN KEY (IdTournoi) references P17_TOURNOI(IdTournoi) ON DELETE CASCADE,
   FOREIGN KEY (IdJoueurA1) references P17_Joueur(IdJoueur) ON DELETE CASCADE,
@@ -53,26 +53,28 @@ CREATE TABLE P17_MatchDouble(
 
  );
 
- CREATE TABLE P17_Score_MatchSimple(
+ CREATE TABLE P17_Score_MatchSimple (
     IdMatch INT NOT NULL,
-    ScoreJ1Set1 INT NOT NULL check(ScoreJ1Set1<=11 ) ,
-    ScoreJ1Set2 INT NOT NULL check(ScoreJ1Set2<=11 ),
-    ScoreJ2Set2 INT NOT NULL check(ScoreJ2Set2<=11 ),
-    ScoreJ1Set3 INT NOT NULL check(ScoreJ1Set3<=11 ),
-    ScoreJ2Set3 INT NOT NULL check(ScoreJ2Set3<=11 ),
-    ScoreJ1Set4 INT NOT NULL check(ScoreJ1Set4<=11 ),
-    ScoreJ2Set4 INT NOT NULL check(ScoreJ2Set4<=11 ), --LE PREMIER JOUEUR AYANT REMPORTE 4SETS GAGNE 
-    ScoreJ1Set5 INT check(ScoreJ1Set5<=11 ) ,-- SI EGALITE ON CONTINUE A AVANCER DANS LES SETS JUSQU'A UN GAGNANT 
-    ScoreJ2Set5 INT check(ScoreJ2Set5<=11 ),
-    ScoreJ1Set6 INT check(ScoreJ1Set6<=11 ), 
-    ScoreJ2Set6 INT check(ScoreJ2Set6<=11 ),
-    ScoreJ1Set7 INT check(ScoreJ1Set7<=11 ) ,
-    ScoreJ2Set7 INT check(ScoreJ2Set7<=11 ) ,
+    ScoreJ1Set1 INT NOT NULL CHECK(ScoreJ1Set1 <= 11 OR ScoreJ1Set1 >= 10), -- Ajustement pour les 10-12, 12-10, etc.
+    ScoreJ2Set1 INT NOT NULL CHECK(ScoreJ2Set1 <= 11 OR ScoreJ2Set1 >= 10),
+    ScoreJ1Set2 INT NOT NULL CHECK(ScoreJ1Set2 <= 11 OR ScoreJ1Set2 >= 10),
+    ScoreJ2Set2 INT NOT NULL CHECK(ScoreJ2Set2 <= 11 OR ScoreJ2Set2 >= 10),
+    ScoreJ1Set3 INT NOT NULL CHECK(ScoreJ1Set3 <= 11 OR ScoreJ1Set3 >= 10),
+    ScoreJ2Set3 INT NOT NULL CHECK(ScoreJ2Set3 <= 11 OR ScoreJ2Set3 >= 10),
+    ScoreJ1Set4 INT NOT NULL CHECK(ScoreJ1Set4 <= 11 OR ScoreJ1Set4 >= 10),
+    ScoreJ2Set4 INT NOT NULL CHECK(ScoreJ2Set4 <= 11 OR ScoreJ2Set4 >= 10),
+    ScoreJ1Set5 INT CHECK(ScoreJ1Set5 <= 11 OR ScoreJ1Set5 >= 10),--SI EGALITE ON CONTINUE A AVANCER DANS LES SETS JUSQU'A UN GAGNANT 
+    ScoreJ2Set5 INT CHECK(ScoreJ2Set5 <= 11 OR ScoreJ2Set5 >= 10),
+    ScoreJ1Set6 INT CHECK(ScoreJ1Set6 <= 11 OR ScoreJ1Set6 >= 10),
+    ScoreJ2Set6 INT CHECK(ScoreJ2Set6 <= 11 OR ScoreJ2Set6 >= 10),
+    ScoreJ1Set7 INT CHECK(ScoreJ1Set7 <= 11 OR ScoreJ1Set7 >= 10),
+    ScoreJ2Set7 INT CHECK(ScoreJ2Set7 <= 11 OR ScoreJ2Set7 >= 10),
     ScoreFinalJ1 INT NOT NULL,
-    ScoreFinalJ2 INT NOT NULL 
-   
-    FOREIGN KEY (IdMatch) references P17_MatchSimple(IdMatch) ON DELETE CASCADE 
- );
+    ScoreFinalJ2 INT NOT NULL,
+
+    PRIMARY KEY (IdMatch),
+    FOREIGN KEY (IdMatch) REFERENCES P17_MatchSimple(IdMatch) ON DELETE CASCADE
+);
  
  CREATE TABLE P17_Score_MatchDouble (
     IdMatchDouble INT PRIMARY KEY,
@@ -106,6 +108,8 @@ CREATE TABLE P17_MatchDouble(
         REFERENCES P17_MatchDouble(IdMatchDouble)
         ON DELETE CASCADE
 );
+
+
 
 
 
