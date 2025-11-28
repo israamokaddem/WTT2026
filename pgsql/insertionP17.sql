@@ -55,7 +55,15 @@ INSERT INTO P17_Joueur(JId ,Jprenom,Jnom,Jpays,Jsexe) values
 (63, 'Sabine', 'Winter', 'Allemagne', 'f'),
 (64, 'Bruna', 'Takahashi', 'Brésil', 'f'),
 (65, 'Adriana', 'Diaz', 'Porto Rico', 'f'),
-(66, 'Cheonhui', 'Joo', 'Corée du Sud', 'f');
+(66, 'Cheonhui', 'Joo', 'Corée du Sud', 'f'),
+(67, 'Dingshuo', 'Liu', 'Chine', 'h'),
+(68, 'Tianyi', 'Qian', 'Chine', 'f'),
+(69, 'Ke', 'Chen', 'Chine', 'f'),
+(70, 'Daeseong', 'Cho', 'Corée du Sud', 'h'),
+(71, 'Jihee', 'Jeon', 'Corée du Sud', 'f'),
+(72, 'Maciej', 'Kubik', 'Pologne', 'h'),
+(73, 'Abe', 'Wang', 'Japon', 'f');
+
 
 
 INSERT INTO P17_TOURNOI(idTournoi, TNom, TVille, TPays, DateDebut, DateFin) VALUES 
@@ -193,3 +201,61 @@ INSERT INTO P17_MatchDouble (IdTournoi, IdJoueurA1, IdJoueurA2, IdJoueurB1, IdJo
 -- WTT Champions Montpellier 2025 (IdTournoi: 15)
 -- Les tournois Champions ne comportent généralement pas de doubles.
 ;
+
+INSERT INTO P17_Score_MatchSimple (IdMatch, ScoreJ1Set1, ScoreJ2Set1, ScoreJ1Set2, ScoreJ2Set2, ScoreJ1Set3, ScoreJ2Set3, ScoreJ1Set4, ScoreJ2Set4, ScoreJ1Set5, ScoreJ2Set5, ScoreJ1Set6, ScoreJ2Set6, ScoreJ1Set7, ScoreJ2Set7, ScoreFinalJ1, ScoreFinalJ2) VALUES
+(1, 11, 9, 9, 11, 11, 7, 10, 12, 11, 8, 9, 11, 11, 9, 4, 3),
+(2, 11, 8, 11, 6, 8, 11, 11, 5, 11, 7, NULL, NULL, NULL, NULL, 4, 1),
+(3, 11, 7, 11, 8, 9, 11, 11, 6, NULL, NULL, NULL, NULL, NULL, NULL, 3, 1),
+(4, 11, 9, 7, 11, 11, 6, 9, 11, 11, 8, NULL, NULL, NULL, NULL, 3, 2),
+(5, 11, 7, 8, 11, 11, 9, 12, 10, 8, 11, 11, 5, NULL, NULL, 4, 2),
+(6, 11, 9, 11, 6, 11, 5, 9, 11, 11, 8, NULL, NULL, NULL, NULL, 4, 1),
+(7, 11, 8, 11, 7, 11, 9, 7, 11, 11, 6, NULL, NULL, NULL, NULL, 4, 1),
+(8, 12, 10, 8, 11, 11, 7, 9, 11, 11, 9, 9, 11, 11, 7, 4, 3),
+(9, 11, 9, 11, 6, 11, 5, 7, 11, 11, 8, NULL, NULL, NULL, NULL, 4, 1),
+(10, 9, 11, 11, 7, 11, 9, 11, 5, 8, 11, 10, 12, 11, 8, 4, 3),
+(11, 11, 6, 11, 9, 7, 11, 11, 8, NULL, NULL, NULL, NULL, NULL, NULL, 3, 1),
+(12, 11, 5, 11, 7, 11, 6, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 3, 0),
+(13, 11, 9, 8, 11, 11, 7, 11, 6, NULL, NULL, NULL, NULL, NULL, NULL, 3, 1),
+(14, 11, 9, 9, 11, 11, 8, 7, 11, 11, 9, NULL, NULL, NULL, NULL, 3, 2),
+(15, 11, 9, 11, 7, 8, 11, 7, 11, 11, 8, NULL, NULL, NULL, NULL, 3, 2),
+(16, 11, 9, 11, 6, 8, 11, 11, 7, NULL, NULL, NULL, NULL, NULL, NULL, 3, 1),
+(17, 11, 9, 10, 12, 11, 8, 11, 5, 9, 11, 11, 13, 11, 9, 4, 3),
+(18, 11, 8, 11, 7, 11, 6, 11, 9, NULL, NULL, NULL, NULL, NULL, NULL, 4, 0),
+(19, 11, 9, 11, 6, 9, 11, 11, 7, 9, 11, 11, 8, NULL, NULL, 4, 2),
+(20, 11, 9, 8, 11, 11, 7, 9, 11, 12, 10, 8, 11, 11, 9, 4, 3),
+(21, 11, 9, 11, 5, 11, 8, 9, 11, 13, 11, 11, 4, NULL, NULL, 4, 2),
+(22, 6, 11, 11, 8, 11, 3, 11, 5, 6, 11, 11, 5, NULL, NULL, 4, 2),
+(23, 11, 9, 11, 7, 9, 11, 11, 6, 11, 8, NULL, NULL, NULL, NULL, 4, 1),
+(24, 11, 7, 8, 11, 11, 9, 11, 6, 9, 11, 11, 5, NULL, NULL, 4, 2),
+(25, 11, 8, 15, 13, 11, 13, 18, 16, 11, 9, 9, 11, 11, 9, 4, 3),
+(26, 11, 4, 11, 8, 4, 11, 6, 11, 11, 6, 9, 11, 11, 9, 4, 3),
+(27, 11, 9, 11, 8, 11, 7, 11, 9, NULL, NULL, NULL, NULL, NULL, NULL, 4, 0),
+(28, 8, 11, 10, 12, 11, 5, 11, 4, 6, 11, 12, 10, 11, 9, 4, 3);
+
+
+
+INSERT INTO P17_Score_MatchDouble (IdMatchDouble, ScoreEquipeASet1, ScoreEquipeBSet1, ScoreEquipeASet2, ScoreEquipeBSet2, ScoreEquipeASet3, ScoreEquipeBSet3, ScoreEquipeASet4, ScoreEquipeBSet4, ScoreEquipeASet5, ScoreEquipeBSet5, ScoreEquipeASet6, ScoreEquipeBSet6, ScoreEquipeASet7, ScoreEquipeBSet7, ScoreFinalEquipeA, ScoreFinalEquipeB) VALUES
+(1, 11, 7, 9, 11, 11, 8, 11, 5, NULL, NULL, NULL, NULL, NULL, NULL, 3, 1),
+(2, 11, 9, 7, 11, 11, 6, 9, 11, 11, 8, NULL, NULL, NULL, NULL, 3, 2),
+(3, 11, 5, 11, 7, 11, 6, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 3, 0),
+(4, 11, 8, 11, 6, 11, 9, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 3, 0),
+(5, 11, 9, 8, 11, 11, 7, 11, 6, NULL, NULL, NULL, NULL, NULL, NULL, 3, 1),
+(6, 11, 9, 9, 11, 11, 7, 8, 11, 11, 9, NULL, NULL, NULL, NULL, 3, 2),
+(7, 11, 9, 11, 8, 8, 11, 9, 11, 11, 7, NULL, NULL, NULL, NULL, 3, 2),
+(8, 11, 7, 11, 8, 9, 11, 11, 6, NULL, NULL, NULL, NULL, NULL, NULL, 3, 1),
+(9, 11, 5, 11, 7, 11, 6, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 3, 0),
+(10, 11, 7, 10, 12, 11, 8, 11, 6, NULL, NULL, NULL, NULL, NULL, NULL, 3, 1),
+(11, 11, 9, 7, 11, 11, 6, 9, 11, 11, 8, NULL, NULL, NULL, NULL, 3, 2),
+(12, 11, 9, 11, 6, 7, 11, 11, 8, NULL, NULL, NULL, NULL, NULL, NULL, 3, 1),
+(13, 11, 8, 9, 11, 11, 7, 11, 9, NULL, NULL, NULL, NULL, NULL, NULL, 3, 1),
+(14, 11, 6, 11, 8, 11, 7, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 3, 0),
+(15, 9, 11, 11, 9, 11, 7, 7, 11, 11, 8, NULL, NULL, NULL, NULL, 3, 2),
+(16, 11, 9, 11, 7, 8, 11, 11, 6, NULL, NULL, NULL, NULL, NULL, NULL, 3, 1),
+(17, 11, 8, 9, 11, 11, 6, 10, 12, 11, 9, NULL, NULL, NULL, NULL, 3, 2),
+(18, 11, 7, 11, 8, 11, 6, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 3, 0),
+(19, 11, 9, 11, 7, 11, 6, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 3, 0),
+(20, 11, 8, 11, 6, 9, 11, 11, 7, NULL, NULL, NULL, NULL, NULL, NULL, 3, 1),
+(21, 11, 7, 11, 8, 8, 11, 11, 6, NULL, NULL, NULL, NULL, NULL, NULL, 3, 1),
+(22, 11, 7, 9, 11, 11, 8, 11, 6, NULL, NULL, NULL, NULL, NULL, NULL, 3, 1),
+(23, 11, 9, 11, 7, 11, 6, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 3, 0),
+(24, 9, 11, 11, 8, 11, 7, 7, 11, 11, 8, NULL, NULL, NULL, NULL, 3, 2);
