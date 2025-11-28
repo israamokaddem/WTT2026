@@ -1,4 +1,6 @@
-INSERT INTO P17_Joueur(JId ,Jprenom,Jnom,Jpays,Jsexe) values 
+
+
+INSERT INTO P17_Joueur(IdJoueur ,Jprenom,Jnom,Jpays,Jsexe) values 
 (10, 'Andre', 'Bertelsmeier', 'Allemagne', 'h'),
 (11, 'Jae-hyun', 'An', 'Corée du Sud', 'h'),
 (12, 'Benedikt', 'Duda', 'Allemagne', 'h'),
@@ -67,22 +69,22 @@ INSERT INTO P17_Joueur(JId ,Jprenom,Jnom,Jpays,Jsexe) values
 
 
 INSERT INTO P17_TOURNOI(idTournoi, TNom, TVille, TPays, DateDebut, DateFin) VALUES 
-(1, 'Star Contender', 'WTT Star Contender Doha 2025', 'Doha', 'Qatar', '2025-01-06', '2025-01-11'),
-(2, 'Contender', 'WTT Contender Muscat 2025', 'Muscat', 'Oman', '2025-01-11', '2025-01-17'),
-(3, 'Contender', 'WTT Contender San Francisco 2025 – Youth', 'San Francisco', 'USA', '2025-01-02', '2025-01-05'),
-(4, 'Champions', 'WTT Champions Chongqing 2025', 'Chongqing', 'Chine', '2025-03-11', '2025-03-16'),
-(5, 'Star Contender', 'WTT Star Contender Chennai 2025', 'Chennai', 'Inde', '2025-03-25', '2025-03-30'),
-(6, 'Champions', 'WTT Champions Incheon 2025', 'Incheon', 'Corée du Sud', '2025-04-01', '2025-04-06'),
-(7, 'Contender', 'WTT Contender Taiyuan 2025', 'Taiyuan', 'Chine', '2025-04-08', '2025-04-13'),
-(8, 'Contender', 'WTT Contender Tunis 2025', 'Tunis', 'Tunisie', '2025-04-22', '2025-04-27'),
-(9, 'Contender', 'WTT Contender Zagreb 2025', 'Zagreb', 'Croatie', '2025-06-24', '2025-06-29'),
-(10, 'Star Contender', 'WTT Star Contender Ljubljana 2025', 'Ljubljana', 'Slovénie', '2025-06-17', '2025-06-22'),
-(11, 'Star Contender', 'WTT Star Contender Foz do Iguaçu 2025', 'Foz do Iguaçu', 'Brésil', '2025-07-29', '2025-08-03'),
-(12, 'Champions', 'WTT Champions Yokohama 2025', 'Yokohama', 'Japon', '2025-08-07', '2025-08-11'),
-(13, 'Champions', 'WTT Champions Macao 2025', 'Macao', 'Chine', '2025-09-09', '2025-09-14'),
-(14, 'Champions', 'WTT Champions Frankfurt 2025', 'Frankfurt', 'Allemagne', '2025-11-04', '2025-11-09'),
-(15, 'Champions', 'WTT Champions Montpellier 2025', 'Montpellier', 'France', '2025-10-28', '2025-11-02'),
-(16, 'Star Contender', 'WTT Star Contender Muscat 2025', 'Muscat', 'Oman', '2025-11-17', '2025-11-22');
+(1, 'WTT Star Contender Doha 2025', 'Doha', 'Qatar', '2025-01-06', '2025-01-11'),
+(2, 'WTT Contender Muscat 2025', 'Muscat', 'Oman', '2025-01-11', '2025-01-17'),
+(3, 'WTT Contender San Francisco 2025 – Youth', 'San Francisco', 'USA', '2025-01-02', '2025-01-05'),
+(4, 'WTT Champions Chongqing 2025', 'Chongqing', 'Chine', '2025-03-11', '2025-03-16'),
+(5, 'WTT Star Contender Chennai 2025', 'Chennai', 'Inde', '2025-03-25', '2025-03-30'),
+(6, 'WTT Champions Incheon 2025', 'Incheon', 'Corée du Sud', '2025-04-01', '2025-04-06'),
+(7, 'WTT Contender Taiyuan 2025', 'Taiyuan', 'Chine', '2025-04-08', '2025-04-13'),
+(8,  'WTT Contender Tunis 2025', 'Tunis', 'Tunisie', '2025-04-22', '2025-04-27'),
+(9, 'WTT Contender Zagreb 2025', 'Zagreb', 'Croatie', '2025-06-24', '2025-06-29'),
+(10,  'WTT Star Contender Ljubljana 2025', 'Ljubljana', 'Slovénie', '2025-06-17', '2025-06-22'),
+(11,  'WTT Star Contender Foz do Iguaçu 2025', 'Foz do Iguaçu', 'Brésil', '2025-07-29', '2025-08-03'),
+(12, 'WTT Champions Yokohama 2025', 'Yokohama', 'Japon', '2025-08-07', '2025-08-11'),
+(13, 'WTT Champions Macao 2025', 'Macao', 'Chine', '2025-09-09', '2025-09-14'),
+(14,'WTT Champions Frankfurt 2025', 'Frankfurt', 'Allemagne', '2025-11-04', '2025-11-09'),
+(15, 'WTT Champions Montpellier 2025', 'Montpellier', 'France', '2025-10-28', '2025-11-02'),
+(16, 'WTT Star Contender Muscat 2025', 'Muscat', 'Oman', '2025-11-17', '2025-11-22');
 
 INSERT INTO P17_MatchSimple (IdTournoi, IdJ1, IdJ2, scoreJ1, scoreJ2, MatchCategorie) VALUES
 -- WTT Star Contender Doha 2025 
@@ -108,6 +110,7 @@ INSERT INTO P17_MatchSimple (IdTournoi, IdJ1, IdJ2, scoreJ1, scoreJ2, MatchCateg
 -- WTT Contender Taiyuan 2025 
 (7, 45, 46, 3, 1, 'SH'), -- Xiang, Peng (V) vs Xu, Yingbin
 (7, 37, 17, 3, 0, 'SF'), -- Shi, Xunyao (V) vs Chitale, Diya
+
 -- WTT Contender Tunis 2025 (IdTournoi: 8)
 (8, 18, 51, 3, 1, 'SH'), -- Lebrun, Felix (V) vs Gauzy, Simon
 (8, 62, 61, 3, 2, 'SF'), -- Yuan, Jia Nan (V) vs Pavade, Prithika
@@ -140,67 +143,50 @@ INSERT INTO P17_MatchSimple (IdTournoi, IdJ1, IdJ2, scoreJ1, scoreJ2, MatchCateg
 (15, 40, 38, 4, 0, 'SH'), -- Moregard, Truls (V) vs Matsushima, Sora
 (15, 43, 63, 4, 3, 'SF'); -- Wang, Yidi (V) vs Winter, Sabine
 
--- Le tournoi WTT Star Contender Muscat 2025 est exclu car il n'est pas encore terminé.
 
 INSERT INTO P17_MatchDouble (IdTournoi, IdJoueurA1, IdJoueurA2, IdJoueurB1, IdJoueurB2, scoreEquipeA, scoreEquipeB, MatchCategorie) VALUES
--- WTT Star Contender Doha 2025
-(1, 41, 49, 45, 46, 3, 1, 'DH'), -- Wang Chuqin/Liang Jingkun (V) vs Xiang Peng/Xu Yingbin
-(1, 42, 57, 43, 68, 3, 2, 'DF'), -- Wang Manyu/Chen Meng (V) vs Wang Yidi/Qian Tianyi
-(1, 41, 39, 52, 59, 3, 0, 'DM'), -- Wang Chuqin/Sun Yingsha (V) vs Lin Yun-Ju/Shin Yubin
+-- WTT Star Contender Doha 2025 (Tournoi 1)
+(1, 41, 49, 45, 46, 3, 1, 'DH'), -- Wang Chuqin/Liang Jingkun (V)
+(1, 42, 57, 43, 68, 3, 2, 'DF'), -- Wang Manyu/Chen Meng (V)
+(1, 41, 39, 52, 59, 3, 0, 'DM'), -- Wang Chuqin/Sun Yingsha (V)
 
--- WTT Contender Muscat 2025 
-(2, 54, 16, 12, 55, 3, 0, 'DH'), -- Franziska/Dang Qiu (V) vs Duda/Lind
-(2, 60, 33, 21, 34, 3, 1, 'DF'), -- Ito/Harimoto Miwa (V) vs Hayata/Kihara
-(2, 11, 71, 70, 59, 3, 2, 'DM'), -- An Jae-hyun/Jeon Jihee (V) vs Cho Daeseong/Shin Yubin
+-- WTT Contender Muscat 2025 (Tournoi 2)
+(2, 54, 16, 12, 55, 3, 0, 'DH'), -- Franziska/Dang Qiu (V)
+(2, 60, 33, 21, 34, 3, 1, 'DF'), -- Ito/Harimoto Miwa (V)
+(2, 11, 71, 70, 59, 3, 2, 'DM'), -- An Jae-hyun/Jeon Jihee (V)
 
--- WTT Champions Chongqing 2025 (IdTournoi: 4)
--- Les tournois Champions ne comportent généralement pas de doubles.
+-- WTT Star Contender Chennai 2025 (Tournoi 5)
+(5, 45, 46, 56, 67, 3, 2, 'DH'), -- Xiang Peng/Xu Yingbin (V)
+(5, 58, 69, 28, 37, 3, 1, 'DF'), -- Chen Xingtong/Chen Ke (V)
+(5, 49, 34, 46, 47, 3, 0, 'DM'), -- Liang Jingkun/Kihara (V)
 
--- WTT Star Contender Chennai 2025 (IdTournoi: 5)
-(5, 45, 46, 56, 67, 3, 2, 'DH'), -- Xiang Peng/Xu Yingbin (V) vs Togami/Liu Dingshuo
-(5, 58, 69, 28, 37, 3, 1, 'DF'), -- Chen Xingtong/Chen Ke (V) vs Kuai Man/Shi Xunyao
-(5, 49, 34, 46, 47, 3, 0, 'DM'), -- Liang Jingkun/Kihara (V) vs Xu Yingbin/Zhu Yuling
+-- WTT Contender Taiyuan 2025 (Tournoi 7)
+(7, 45, 46, 23, 56, 3, 1, 'DH'), -- Xiang Peng/Xu Yingbin (V)
+(7, 37, 69, 24, 25, 3, 2, 'DF'), -- Shi Xunyao/Chen Ke (V)
+(7, 52, 68, 46, 47, 3, 1, 'DM'), -- Lin Yun-Ju/Qian Tianyi (V)
 
--- WTT Champions Incheon 2025 (IdTournoi: 6)
--- Les tournois Champions ne comportent généralement pas de doubles.
+-- WTT Contender Tunis 2025 (Tournoi 8)
+(8, 18, 50, 51, 72, 3, 1, 'DH'), -- Lebrun F./Lebrun A. (V)
+(8, 61, 62, 63, 73, 3, 0, 'DF'), -- Pavade/Yuan (V)
+(8, 18, 61, 50, 62, 3, 2, 'DM'), -- Lebrun F./Pavade (V)
 
--- WTT Contender Taiyuan 2025 (IdTournoi: 7)
-(7, 45, 46, 23, 56, 3, 1, 'DH'), -- Xiang Peng/Xu Yingbin (V) vs Shinozuka/Togami
-(7, 37, 69, 24, 25, 3, 2, 'DF'), -- Shi Xunyao/Chen Ke (V) vs Sato/Hashimoto
-(7, 52, 68, 46, 47, 3, 1, 'DM'), -- Lin Yun-Ju/Qian Tianyi (V) vs Xu Yingbin/Zhu Yuling
+-- WTT Contender Zagreb 2025 (Tournoi 9)
+(9, 12, 54, 40, 27, 3, 1, 'DH'), -- Duda/Franziska (V)
+(9, 21, 33, 42, 58, 3, 2, 'DF'), -- Hayata/Harimoto M. (V)
+(9, 16, 63, 54, 69, 3, 0, 'DM'), -- Dang Qiu/Winter (V)
 
--- WTT Contender Tunis 2025 (IdTournoi: 8)
-(8, 18, 50, 51, 72, 3, 1, 'DH'), -- Lebrun F./Lebrun A. (V) vs Gauzy/Kubik
-(8, 61, 62, 63, 73, 3, 0, 'DF'), -- Pavade/Yuan (V) vs Winter/Wang Abe
-(8, 18, 61, 50, 62, 3, 2, 'DM'), -- Lebrun F./Pavade (V) vs Lebrun A./Yuan
+-- WTT Star Contender Ljubljana 2025 (Tournoi 10)
+(10, 41, 49, 52, 26, 3, 0, 'DH'), -- Wang Chuqin/Liang Jingkun (V)
+(10, 42, 57, 58, 68, 3, 1, 'DF'), -- Wang Manyu/Chen Meng (V)
+(10, 41, 39, 49, 34, 3, 1, 'DM'), -- Wang Chuqin/Sun Yingsha (V)
 
--- WTT Contender Zagreb 2025 (IdTournoi: 9)
-(9, 12, 54, 40, 27, 3, 1, 'DH'), -- Duda/Franziska (V) vs Moregard/Karlsson
-(9, 21, 33, 42, 58, 3, 2, 'DF'), -- Hayata/Harimoto M. (V) vs Wang Manyu/Chen Xingtong
-(9, 16, 63, 54, 69, 3, 0, 'DM'), -- Dang Qiu/Winter (V) vs Franziska/Chen Ke
+-- WTT Star Contender Foz do Iguaçu 2025 (Tournoi 11)
+(11, 26, 50, 51, 55, 3, 1, 'DH'), -- Calderano/Lebrun A. (V)
+(11, 64, 65, 17, 32, 3, 0, 'DF'), -- Takahashi/Diaz (V)
+(11, 26, 64, 40, 63, 3, 2, 'DM'); -- Calderano/Takahashi (V)
 
--- WTT Star Contender Ljubljana 2025 (IdTournoi: 10)
-(10, 41, 49, 52, 26, 3, 0, 'DH'), -- Wang Chuqin/Liang Jingkun (V) vs Lin Yun-Ju/Calderano
-(10, 42, 57, 58, 68, 3, 1, 'DF'), -- Wang Manyu/Chen Meng (V) vs Chen Xingtong/Qian Tianyi
-(10, 41, 39, 49, 34, 3, 1, 'DM'), -- Wang Chuqin/Sun Yingsha (V) vs Liang Jingkun/Kihara
+-- --------------------------------------------------------------------------------------
 
--- WTT Star Contender Foz do Iguaçu 2025 (IdTournoi: 11)
-(11, 26, 50, 51, 55, 3, 1, 'DH'), -- Calderano/Lebrun A. (V) vs Gauzy/Lind
-(11, 64, 65, 17, 32, 3, 0, 'DF'), -- Takahashi/Diaz (V) vs Chitale/Shah
-(11, 26, 64, 40, 63, 3, 2, 'DM'), -- Calderano/Takahashi (V) vs Moregard/Winter
-
--- WTT Champions Yokohama 2025 (IdTournoi: 12)
--- Les tournois Champions ne comportent généralement pas de doubles.
-
--- WTT Champions Macao 2025 (IdTournoi: 13)
--- Les tournois Champions ne comportent généralement pas de doubles.
-
--- WTT Champions Frankfurt 2025 (IdTournoi: 14)
--- Les tournois Champions ne comportent généralement pas de doubles.
-
--- WTT Champions Montpellier 2025 (IdTournoi: 15)
--- Les tournois Champions ne comportent généralement pas de doubles.
-;
 
 INSERT INTO P17_Score_MatchSimple (IdMatch, ScoreJ1Set1, ScoreJ2Set1, ScoreJ1Set2, ScoreJ2Set2, ScoreJ1Set3, ScoreJ2Set3, ScoreJ1Set4, ScoreJ2Set4, ScoreJ1Set5, ScoreJ2Set5, ScoreJ1Set6, ScoreJ2Set6, ScoreJ1Set7, ScoreJ2Set7, ScoreFinalJ1, ScoreFinalJ2) VALUES
 (1, 11, 9, 9, 11, 11, 7, 10, 12, 11, 8, 9, 11, 11, 9, 4, 3),

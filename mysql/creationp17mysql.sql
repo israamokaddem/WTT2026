@@ -4,14 +4,13 @@ CREATE TABLE P17_Joueur(
     Jnom VARCHAR(50) NOT NULL,
     Jprenom VARCHAR(50) NOT NULL,
     Jpays VARCHAR(50) NOT NULL,
-    Jcategorie ENUM('SF','SH','DH','DF') NOT NULL
+    Jsexe ENUM('F','H') NOT NULL
 );
 
 --------------------- TABLE TOURNOI ---------------------
 CREATE TABLE P17_Tournoi(
     IdTournoi INT AUTO_INCREMENT PRIMARY KEY,
     Tnom VARCHAR(50) NOT NULL,
-    Tlieu VARCHAR(50) NOT NULL,
     Tville VARCHAR(50) NOT NULL,
     Tpays VARCHAR(50) NOT NULL,
     DateDebut DATE NOT NULL,
