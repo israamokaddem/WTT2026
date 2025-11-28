@@ -133,3 +133,15 @@ INSERT INTO P17_MatchSimple (IdTournoi, IdJ1, IdJ2, scoreJ1, scoreJ2, MatchCateg
 (15, 43, 63, 4, 3, 'SF'); -- Wang, Yidi (V) vs Winter, Sabine
 
 -- Le tournoi WTT Star Contender Muscat 2025 est exclu car il n'est pas encore terminé.
+
+INSERT INTO P17_MatchDouble (IdTournoi, IdJoueurA1, IdJoueurA2, IdJoueurB1, IdJoueurB2, scoreEquipeA, scoreEquipeB, MatchCategorie) VALUES
+-- WTT Star Contender Doha 2025 (IdTournoi: 1)
+(1, 41, 49, 45, 46, 3, 1, 'DH'), -- Wang Chuqin/Liang Jingkun (V) vs Xiang Peng/Xu Yingbin
+(1, 42, 57, 43, 68, 3, 2, 'DF'), -- Wang Manyu/Chen Meng (V) vs Wang Yidi/Qian Tianyi
+(1, 41, 39, 52, 59, 3, 0, 'DM'), -- Wang Chuqin/Sun Yingsha (V) vs Lin Yun-Ju/Shin Yubin
+
+-- WTT Contender Muscat 2025 (IdTournoi: 2)
+(2, 54, 16, 12, 55, 3, 0, 'DH'), -- Franziska/Dang Qiu (V) vs Duda/Lind
+(2, 60, 33, 21, 34, 3, 1, 'DF'), -- Ito/Harimoto Miwa (V) vs Hayata/Kihara
+(2, 11, 71, 70, 59, 3, 2, 'DM'), -- An Jae-hyun/Jeon Jihee (V) vs Cho Daeseong/Shin Yubin
+

@@ -18,7 +18,7 @@ CREATE TABLE P17_TOURNOI(
 );
 
 CREATE TABLE P17_MatchSimple(
-    IdMatch INT AUTO INCREMENT PRIMARY KEY,
+    IdMatch SERIAL PRIMARY KEY,
     IdTournoi INT NOT NULL,
     IdJ1 INT NOT NULL,
   IdJ2 INT NOT NULL,
@@ -28,13 +28,13 @@ CREATE TABLE P17_MatchSimple(
   
   FOREIGN KEY (IdTournoi) references P17_TOURNOI(IdTournoi) ON DELETE CASCADE,
   FOREIGN KEY (IdJ1) references P17_Joueur(IdJoueur) ON DELETE CASCADE,
-  FOREIGN KEY (IdJ2) references P17_Joueur(IdJoueur)ON DELETE CASCADE ,
-  FOREIGN KEY (scoreJ1) references P17_Score_MatchSimple(scoreFinalJ1) DELETE ON CASCADE ,
-  FOREIGN KEY (scoreJ2) references P17_Score_MatchSimple(scoreFinalJ2) DELETE ON CASCADE 
+  FOREIGN KEY (IdJ2) references P17_Joueur(IdJoueur)ON DELETE CASCADE 
+ 
 
  )
+
 CREATE TABLE P17_MatchDouble(
-    IdMatch INT AUTO INCREMENT PRIMARY KEY,
+    IdMatch INT SERIAL PRIMARY KEY,
     IdTournoi INT NOT NULL,
     IdJoueurA1 INT NOT NULL,
     IdJoueurA2 INT NOT NULL,
@@ -49,8 +49,7 @@ CREATE TABLE P17_MatchDouble(
   FOREIGN KEY (IdJoueurA2) references P17_Joueur(IdJoueur)ON DELETE CASCADE ,
   FOREIGN KEY (IdJoueurB1) references P17_Joueur(IdJoueur) ON DELETE CASCADE,
   FOREIGN KEY (IdJoueurB2) references P17_Joueur(IdJoueur)ON DELETE CASCADE ,
-  FOREIGN KEY (scoreEquipeA) references P17_Score_MatchDouble(scoreFinalA) DELETE ON CASCADE ,
-  FOREIGN KEY (scoreEquipeB) references P17_Score_MatchDouble(scoreFinalA) DELETE ON CASCADE 
+ 
 
  );
 
