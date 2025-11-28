@@ -4,7 +4,7 @@ CREATE TABLE P17_Joueur(
     Jnom Varchar NOT NULL,
     Jprenom Varchar NOT NULL,
     Jpays VARCHAR NOT NULL ,
-    Jcategorie Varchar ENUM('SF','SH','DH','DF') NOT NULL 
+    Jsexe Varchar ENUM('H','F') NOT NULL 
 );
 
 CREATE TABLE P17_TOURNOI(
@@ -21,10 +21,10 @@ CREATE TABLE P17_MatchSimple(
     IdMatch INT AUTO INCREMENT PRIMARY KEY,
     IdTournoi INT NOT NULL,
     IdJ1 INT NOT NULL,
-    IdJ2 INT NOT NULL,
+  IdJ2 INT NOT NULL,
     scoreJ1 INT NOT NULL,
     scoreJ2 INT NOT NULL,
-    MatchCategorie varchar NOT NULL
+     MatchCategorie varchar NOT NULL
   
   FOREIGN KEY (IdTournoi) references P17_TOURNOI(IdTournoi) ON DELETE CASCADE,
   FOREIGN KEY (IdJ1) references P17_Joueur(IdJoueur) ON DELETE CASCADE,
