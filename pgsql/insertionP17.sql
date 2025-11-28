@@ -1,4 +1,4 @@
-INSERT INTO P17_Joueur(JId ,Jnom,Jprenom,Jpays,Jsexe) values 
+INSERT INTO P17_Joueur(JId ,Jprenom,Jnom,Jpays,Jsexe) values 
 (10, 'Andre', 'Bertelsmeier', 'Allemagne', 'h'),
 (11, 'Jae-hyun', 'An', 'Corée du Sud', 'h'),
 (12, 'Benedikt', 'Duda', 'Allemagne', 'h'),
@@ -58,4 +58,21 @@ INSERT INTO P17_Joueur(JId ,Jnom,Jprenom,Jpays,Jsexe) values
 (66, 'Cheonhui', 'Joo', 'Corée du Sud', 'f');
 
 
-Insert into table ()
+INSERT INTO Tournoi(TNom, TVille, TPays, DateDebut, DateFin) VALUES 
+('Star Contender', 'WTT Star Contender Doha 2025', 'Doha', 'Qatar', '2025-01-06', '2025-01-11'),
+('Contender', 'WTT Contender Muscat 2025', 'Muscat', 'Oman', '2025-01-11', '2025-01-17'),
+('Contender', 'WTT Contender San Francisco 2025 – Youth', 'San Francisco', 'USA', '2025-01-02', '2025-01-05'),
+('Champions', 'WTT Champions Chongqing 2025', 'Chongqing', 'Chine', '2025-03-11', '2025-03-16'),
+('Star Contender', 'WTT Star Contender Chennai 2025', 'Chennai', 'Inde', '2025-03-25', '2025-03-30'),
+('Champions', 'WTT Champions Incheon 2025', 'Incheon', 'Corée du Sud', '2025-04-01', '2025-04-06'),
+('Contender', 'WTT Contender Taiyuan 2025', 'Taiyuan', 'Chine', '2025-04-08', '2025-04-13'),
+('Contender', 'WTT Contender Tunis 2025', 'Tunis', 'Tunisie', '2025-04-22', '2025-04-27'),
+('Contender', 'WTT Contender Zagreb 2025', 'Zagreb', 'Croatie', '2025-06-24', '2025-06-29'),
+('Star Contender', 'WTT Star Contender Ljubljana 2025', 'Ljubljana', 'Slovénie', '2025-06-17', '2025-06-22'),
+('Star Contender', 'WTT Star Contender Foz do Iguaçu 2025', 'Foz do Iguaçu', 'Brésil', '2025-07-29', '2025-08-03'),
+('Champions', 'WTT Champions Yokohama 2025', 'Yokohama', 'Japon', '2025-08-07', '2025-08-11'),
+('Champions', 'WTT Champions Macao 2025', 'Macao', 'Chine', '2025-09-09', '2025-09-14'),
+('Champions', 'WTT Champions Frankfurt 2025', 'Frankfurt', 'Allemagne', '2025-11-04', '2025-11-09'),
+('Champions', 'WTT Champions Montpellier 2025', 'Montpellier', 'France', '2025-10-28', '2025-11-02'),
+('Star Contender', 'WTT Star Contender Muscat 2025', 'Muscat', 'Oman', '2025-11-17', '2025-11-22');
+
