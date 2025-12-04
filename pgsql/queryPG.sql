@@ -118,3 +118,126 @@ UNION
 
 
 ------------4----------------------------
+
+---A/ Trouver le tournoi le plus long (durée max)
+SELECT TNom, DateDebut, DateFin 
+FROM P17_TOURNOI
+WHERE (DateFin-DateDebut) =
+    (SELECT MAX(DateFin-DateDebut) FROM P17_TOURNOI)
+;
+
+--B/ Trouver les joueurs ayant joué dans un tournoi en France.
+SELECT JNom, JPrenom
+FROM P17_Joueur
+WHERE IdJoueur IN (
+    SELECT IdJ1 FROM P17_MatchSimple MS JOIN P17_TOURNOI T ON T.IdTournoi = MS.IdTournoi
+    WHERE T.TPays = 'France'
+    UNION
+    SELECT IdJ2 FROM P17_MatchSimple MS JOIN P17_TOURNOITournoi T ON T.IdTournoi = MS.IdTournoi
+    WHERE T.TPays = 'France'
+);
+
+--C/ Compter le nombre total de matchs simples par joueur
+SELECT 
+    J.IdJoueur,
+    J.JNom,
+    J.JPrenom,
+    (SELECT COUNT(*)
+        FROM P17_MatchSimple MS
+        WHERE MS.IdJ1 = J.IdJoueur
+    ) AS NbMatchs
+FROM P17_Joueur J;
+
+--D/ Trouver le nom et prénom du joueur ayant le plus grand nombre de victoires en match simple
+ SELECT
+    JNom,
+    JPrenom
+FROM
+    P17_Joueur
+WHERE
+    IdJoueur = (
+        SELECT
+            ms.IdJ1
+        FROM
+            MatchSimple ms
+        INNER JOIN
+            ScoreMatchSimple sms ON ms.IdMatch = sms.IdMatch
+        WHERE
+            sms.ScoreFinalJ1 = (
+                -- Sous trouve le score final maximal 
+                SELECT
+                    MAX(ScoreFinalJ1)
+                FROM
+                    ScoreMatchSimple
+            )
+   );
+
+--E/
+
+
+--/F Trouver les matchs où le score du joueur 1 est supérieur à n’importe quel score de joueur 2.
+SELECT IdMatch, IdJ1, ScoreJ1
+FROM MatchSimple
+WHERE ScoreJ1 > ANY (
+    SELECT ScoreJ2 FROM MatchSimple
+);
+
+--/G Trouver le joueur qui a gagne le plus grand score de match simples
+
+
+-------5---------------------
+--Lister le nom et prénom des joueurs qui ont participé à des matchs simples ayant eu lieu dans la ville de 'Paris'.
+
+--VERSION JOINTURE 
+SELECT DISTINCT
+    j.JNom,
+    j.JPrenom
+FROM
+    P17_Joueur j
+INNER JOIN
+    P17_MatchSimple ms ON j.IdJoueur = ms.IdJ1 OR j.IdJoueur = ms.IdJ2
+INNER JOIN
+    P17_TOURNOI t ON ms.IdTournoi = t.IdTournoi
+WHERE
+    t.TVille = 'Paris';
+
+
+--VERSION SOUS REQUETTE 
+SELECT
+    JNom,
+    JPrenom
+FROM
+    Joueur
+WHERE
+    IdJoueur IN (
+        -- Liste de tous les joueurs (J1 et J2) des matchs à Paris
+        SELECT
+            IdJ1
+        FROM
+            MatchSimple
+        WHERE
+            IdTournoi IN (
+                SELECT
+                    IdTournoi
+                FROM
+                    Tournoi
+                WHERE
+                    TVille = 'Paris'
+            )
+        UNION
+        SELECT
+            IdJ2
+        FROM
+            MatchSimple
+        WHERE
+            IdTournoi IN (
+                SELECT
+                    IdTournoi
+                FROM
+                    Tournoi
+                WHERE
+                    TVille = 'Paris'
+            )
+    );
+
+
