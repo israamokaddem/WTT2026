@@ -241,3 +241,127 @@ WHERE
     );
 
 
+----------6--------------
+----\A Calculer le nombre total de tournois enregistrés dans la base de données.
+SELECT
+    COUNT(*) AS NombreTotalTournois
+FROM
+    P17_Tournoi;
+
+--\B Déterminer le score maximal de points obtenu par le joueur dont l'ID est 10
+SELECT
+    -- Utilise la fonction MAX pour trouver la valeur maximale parmi tous les scores de sets
+    MAX(
+        
+        (
+            SELECT MAX(Score)
+            FROM (
+                SELECT sms.ScoreJ1Set1 AS Score FROM P17_Score_MatchSimple sms WHERE ms.IdJ1 = 10
+                UNION ALL
+                SELECT sms.ScoreJ1Set2 AS Score FROM P17_Score_MatchSimple e sms WHERE ms.IdJ1 =10
+                UNION ALL
+                SELECT sms.ScoreJ1Set3 AS Score FROM P17_Score_MatchSimple  sms WHERE ms.IdJ1 =10
+                UNION ALL
+                SELECT sms.ScoreJ1Set4 AS Score FROM P17_Score_MatchSimple  sms WHERE ms.IdJ1 =10
+                UNION ALL
+                SELECT sms.ScoreJ1Set5 AS Score FROM P17_Score_MatchSimple  sms WHERE ms.IdJ1 =10
+                UNION ALL
+                SELECT sms.ScoreJ2Set1 AS Score FROM P17_Score_MatchSimple  sms WHERE ms.IdJ2 =10
+                UNION ALL
+                SELECT sms.ScoreJ2Set2 AS Score FROM P17_Score_MatchSimple  sms WHERE ms.IdJ2=10
+                UNION ALL
+                SELECT sms.ScoreJ2Set3 AS Score FROM P17_Score_MatchSimple  sms WHERE ms.IdJ2 = 10
+                UNION ALL
+                SELECT sms.ScoreJ2Set4 AS Score FROM P17_Score_MatchSimple e sms WHERE ms.IdJ2 =10
+                UNION ALL
+                SELECT sms.ScoreJ2Set5 AS Score FROM P17_Score_MatchSimple  sms WHERE ms.IdJ2 =10
+            ) AS TousLesScoresSets
+        )
+    ) AS ScoreMaximalSet
+FROM
+    MatchSimple ms
+WHERE
+    ms.IdJ1 =10 OR ms.IdJ2 = 10;
+
+
+
+
+
+----------------7----------------
+
+--Afficher le nombre de matchs simples joués par catégorie homme et femme 
+SELECT
+    MatchCategorie,
+    COUNT(IdMatch) AS NombreDeMatchs
+FROM
+    P17_MatchSimple
+GROUP BY
+    MatchCategorie;
+
+--Calculer le nombre total de joueurs par pays.
+SELECT
+    JPays,
+    COUNT(IdJoueur) AS NombreDeJoueurs
+FROM
+    P17_Joueur
+GROUP BY
+    JPays
+ORDER BY
+    NombreDeJoueurs DESC;
+
+
+-------------8---------------
+--Afficher les pays qui comptent plus de 5 joueurs enregistrés.
+SELECT
+    JPays,
+    COUNT(IdJoueur) AS NombreDeJoueurs
+FROM
+    P17_Joueur
+GROUP BY
+    JPays
+HAVING
+    COUNT(IdJoueur) > 5; -- Le filtre est appliqué après l'agrégation
+
+
+--Afficher les identifiants des tournois pour lesquels au moins 5 matchs simples ont été joués.
+SELECT
+    IdTournoi,
+    COUNT(IdMatch) AS NombreDeMatchs
+FROM
+    MatchSimple
+GROUP BY
+    IdTournoi
+HAVING
+    COUNT(IdMatch) >= 5; 
+
+-------------9-----------------
+--Trouver toutes les paires de joueurs qui ont formé une équipe de double (Équipe A ou Équipe B) dans un match donnéSELECT DISTINCT
+    MD.IdMatch,
+    JA1.JNom AS NomJoueurA1,
+    JA1.JPrenom AS PrenomJoueurA1,
+    JA2.JNom AS NomJoueurA2,
+    JA2.JPrenom AS PrenomJoueurA2,
+    'Equipe A' AS Role
+FROM
+    MatchDouble MD
+INNER JOIN
+    Joueur JA1 ON MD.IdJoueurA1 = JA1.IdJoueur -- Auto-jointure 1 : Récupérer le nom du Joueur A1
+INNER JOIN
+    Joueur JA2 ON MD.IdJoueurA2 = JA2.IdJoueur -- Auto-jointure 2 : Récupérer le nom du Joueur A2
+UNION ALL
+-- Ajoutez l'équipe B de la même manière pour lister toutes les paires
+SELECT DISTINCT
+    MD.IdMatch,
+    JB1.JNom AS NomJoueurB1,
+    JB1.JPrenom AS PrenomJoueurB1,
+    JB2.JNom AS NomJoueurB2,
+    JB2.JPrenom AS PrenomJoueurB2,
+    'Equipe B' AS Role
+FROM
+    MatchDouble MD
+INNER JOIN
+    Joueur JB1 ON MD.IdJoueurB1 = JB1.IdJoueur -- Auto-jointure 3 : Récupérer le nom du Joueur B1
+INNER JOIN
+    Joueur JB2 ON MD.IdJoueurB2 = JB2.IdJoueur -- Auto-jointure 4 : Récupérer le nom du Joueur B2
+ORDER BY
+    IdMatch;
