@@ -71,6 +71,17 @@ WHERE MS.IdMatch = SMS.IdMatch
   AND MS.IdJ1 = J1.IdJoueur
   AND MS.IdJ2 = J2.IdJoueur;
 
+  /* Les quatre syntaxes (Jointure interne WHERE, JOIN...ON, Produit Cartésien + restriction, et LEFT JOIN) 
+  aboutissent à des plans d'exécution qui sont, pour l'essentiel, équivalents en performance dans le cas de 
+  jointures internes basées sur des clés étrangères bien indexées. L'Optimiseur de Requête réécrit généralement 
+  es syntaxes archaïques (WHERE) et le Produit Cartésien en l'équivalent JOIN...ON pour appliquer des algorithmes
+   rapides (comme le Hash Join). Par conséquent, il n'y a pas de différence de temps significative. La Jointure Externe 
+   (LEFT JOIN) est techniquement légèrement plus coûteuse car l'optimiseur doit garantir que toutes les lignes de la 
+   table de gauche sont conservées, impliquant une surcharge pour insérer des valeurs NULL là où les correspondances 
+   manquent. En conclusion, la syntaxe JOIN...ON est la meilleure pratique car elle est la plus lisible, maintient les 
+   conditions de jointure et de filtrage séparées, et garantit l'accès aux algorithmes d'optimisation sans risque d'erreurs d'exécution.
+   */
+
 --------------3--------------------------------------
 ---- UNION: Récupérer la liste distincte de tous les joueurs ayant participé à au moins un match simple ou un match double.
 SELECT DISTINCT Jnom ,Jprenom 
@@ -283,7 +294,9 @@ WHERE
             )
     );
 
-
+--Le JOIN est plus efficace car il permet à l'optimiseur du SGBD de minimiser le coût I/O en utilisant des algorithmes spécialisés (comme le Hash Join)
+-- pour lier directement les tables, tandis que le IN risque de générer une liste intermédiaire coûteuse 
+--en mémoire de travail et en temps CPU pour la vérification d'appartenance.
 
 ----------6--------------
 ----\A Calculer le nombre total de tournois enregistrés dans la base de données.
