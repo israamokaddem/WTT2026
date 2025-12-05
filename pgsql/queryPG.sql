@@ -1,6 +1,12 @@
---Afficher les matchs simples avec le nom des deux joueurs 
+--Afficher les Tournois appartenant aux types de tournois contenders
 ---------1----------------------------
-
+SELECT
+    TNom,
+    Tville
+FROM
+    P17_Tournoi
+WHERE
+    TNom ~* 'Contender';
 
 
 -------2-----------
@@ -159,9 +165,9 @@ WHERE
         SELECT
             ms.IdJ1
         FROM
-            MatchSimple ms
+            P17_MatchSimple ms
         INNER JOIN
-            ScoreMatchSimple sms ON ms.IdMatch = sms.IdMatch
+            P17_ScoreMatchSimple sms ON ms.IdMatch = sms.IdMatch
         WHERE
             sms.ScoreFinalJ1 = (
                 -- Sous trouve le score final maximal 
@@ -172,17 +178,54 @@ WHERE
             )
    );
 
---E/
-
+--E/ Afficher le nom et le prénom de tous les joueurs qui ont participé à au moins un match simple dans le tournoi 
+SELECT
+    j.JNom,
+    j.JPrenom
+FROM
+    P17_Joueur j
+WHERE
+    EXISTS (
+        -- La sous-requête vérifie, pour chaque joueur 'j', s'il existe un matchqui remplit les deux conditions ci-dessous.
+        SELECT
+            1
+        FROM
+            P17_MatchSimple ms
+        WHERE
+            -- 1.Le match appartient au tournoi donné 
+            ms.IdTournoi = [ID_DU_TOURNOI]
+            
+            -- 2. Le joueur 'j' est impliqué dans ce match
+            AND (ms.IdJ1 = j.IdJoueur OR ms.IdJ2 = j.IdJoueur) 
+            
+    );
 
 --/F Trouver les matchs où le score du joueur 1 est supérieur à n’importe quel score de joueur 2.
 SELECT IdMatch, IdJ1, ScoreJ1
-FROM MatchSimple
+FROM P17_MatchSimple
 WHERE ScoreJ1 > ANY (
     SELECT ScoreJ2 FROM MatchSimple
 );
 
---/G Trouver le joueur qui a gagne le plus grand score de match simples
+--/G Trouver les tournois se finissent apres date de debut des tournoi de chine 
+SELECT
+    TNom,
+    DateFin
+FROM
+    P17_Tournoi
+WHERE
+    DateFin > ANY (
+        -- Sous-requête : Récupère la liste des dates de début des tournois en France
+        SELECT
+            DateDebut
+        FROM
+            P17_Tournoi
+        WHERE
+            TPays = 'Chine'
+    )
+ORDER BY
+    DateFin DESC;
+
 
 
 -------5---------------------
@@ -210,7 +253,7 @@ FROM
     Joueur
 WHERE
     IdJoueur IN (
-        -- Liste de tous les joueurs (J1 et J2) des matchs à Paris
+        -- Liste de tous les joueurs  des matchs à Paris
         SELECT
             IdJ1
         FROM
@@ -239,6 +282,7 @@ WHERE
                     TVille = 'Paris'
             )
     );
+
 
 
 ----------6--------------
@@ -365,3 +409,52 @@ INNER JOIN
     Joueur JB2 ON MD.IdJoueurB2 = JB2.IdJoueur -- Auto-jointure 4 : Récupérer le nom du Joueur B2
 ORDER BY
     IdMatch;
+
+
+-----------10-------------------------------
+
+--Afficher le score final des sets du Joueur 1 pour chaque match, et la moyenne des scores de J1 uniquement pour les matchs de la même catégorie
+SELECT
+    ms.IdMatch,
+    ms.MatchCategorie,
+    sms.ScoreFinalJ1,
+    
+
+    AVG(sms.ScoreFinalJ1) OVER (
+        PARTITION BY ms.MatchCategorie 
+    ) AS ScoreMoyenParCategorie
+FROM
+    P17_MatchSimple ms
+INNER JOIN ScoreMatchSimple sms ON ms.IdMatch = sms.IdMatch;
+
+
+--Afficher, pour chaque tournoi, le nom du tournoi qui a eu lieu immédiatement avant lui
+SELECT
+    TNom AS TournoiActuel,
+    DateDebut,
+    
+  
+    LAG(TNom, 1) OVER (
+        ORDER BY DateDebut ASC -- L'ordre est obligatoire pour savoir quelle ligne est "la précédente"
+    ) AS TournoiPrecedent
+FROM
+    P17_Tournoi
+ORDER BY
+    DateDebut;
+
+
+--Fournir une liste complète de tous les joueurs, chaque joueur ayant un numéro de classement  qui reflète sa position dans l'ordre alphabétique global de la table.
+SELECT
+    JNom,
+    JPrenom,
+    JCategorie,
+    
+    -- DENSE_RANK attribue un rang, sans sauter de numéro en cas d'égalité
+    DENSE_RANK() OVER (
+        PARTITION BY JCategorie -- Le rang est réinitialisé pour chaque catégorie (DH, DF)
+        ORDER BY JNom ASC       --  Le classement se fait par ordre alphabétique du nom
+    ) AS RangAlphabetique
+FROM
+    P17_Joueur
+ORDER BY
+    JCategorie, RangAlphabetique;
