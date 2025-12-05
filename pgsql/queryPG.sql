@@ -13,28 +13,28 @@ WHERE
 --1/ Afficher les matchs simples avec le nom des deux joueurs
 
 --Jointure interne avec where
-SELECT MS.IdMatch ,MS.MatchCategorie ,Ms.Datedebut, J1.Jnom , J2.Jnom 
+SELECT MS.IdMatch ,MS.MatchCategorie , J1.Jnom , J2.Jnom 
 FROM P17_MatchSimple MS , P17_Joueur J1, P17_Joueur J2  
 WHERE MS.IdJ1=J1.IdJoueur AND MS.IdJ2=J2.IdJoueur ;
 
  -- Jointure  interne  explicite 
-SELECT MS.IdMatch ,MS.MatchCategorie ,Ms.Datedebut, J1.Jnom , J2.Jnom 
+SELECT MS.IdMatch ,MS.MatchCategorie , J1.Jnom , J2.Jnom 
 FROM P17_MatchSimple MS
 JOIN P17_Joueur J1 on MS.IdJ1=J1.IdJoueur 
-JOIN P17_Joueur ON MS.IdJ1=J1.IdJoueur ;
+JOIN P17_Joueur J2 ON MS.IdJ1=J2.IdJoueur ;
 
 --Jointure Externe left join 
-SELECT MS.IdMatch ,MS.MatchCategorie ,Ms.Datedebut, J1.Jnom , J2.Jnom 
+SELECT MS.IdMatch ,MS.MatchCategorie , J1.Jnom , J2.Jnom 
 FROM P17_MatchSimple MS
 LEFT JOIN P17_Joueur J1 on MS.IdJ1=J1.IdJoueur 
-LEFT JOIN P17_Joueur ON MS.IdJ2=J2.IdJoueur ;
+LEFT JOIN P17_Joueur J2 ON MS.IdJ2=J2.IdJoueur ;
 
 -- Produit cartesien + restriction 
 -- la meme chose que jointure interne avec where mais c'est MatchSimple x Joueur x joueur 
-SELECT MS.IdMatch, MS.DateMatch, J1.JNom, J2.JNom
-FROM MatchSimple MS
-     , Joueur J1
-     , Joueur J2
+SELECT MS.IdMatch,J1.JNom, J2.JNom
+FROM P17_MatchSimple MS
+     , P17_Joueur J1
+     , P17_Joueur J2
 WHERE MS.IdJ1 = J1.IdJoueur 
   AND MS.IdJ2 = J2.IdJoueur;
 
@@ -43,18 +43,18 @@ WHERE MS.IdJ1 = J1.IdJoueur
 --2/ Afficher les matchs simples avec le score détaillé
 
 --Jointure interne avec where
-SELECT SM.IdMatch ,J1.Jnom , J2.Jnom , SMS.ScoreFinalJ1 ,SMS.ScoreFinalJ2 
+SELECT MS.IdMatch ,J1.Jnom , J2.Jnom , SMS.ScoreFinalJ1 ,SMS.ScoreFinalJ2 
 FROM  P17_MatchSimple MS, P17_Joueur J1 ,P17_Joueur J2 , P17_Score_MatchSimple SMS
 WHERE MS.IdMatch = SMS.IdMatch
 AND MS.IdJ1 = J1.IdJoueur
 AND MS.IdJ2 = J2.IdJoueur;
 
 --Jointure  interne  explicite 
-SELECT  SM.IdMatch ,J1.Jnom , J2.Jnom , SMS.ScoreFinalJ1 ,SMS.ScoreFinalJ2 
+SELECT  MS.IdMatch ,J1.Jnom , J2.Jnom , SMS.ScoreFinalJ1 ,SMS.ScoreFinalJ2 
 FROM  P17_MatchSimple MS
 JOIN P17_Score_MatchSimple SMS ON MS.IdMatch = SMS.IdMatch
 JOIN P17_Joueur J1 ON MS.IdJ1=J1.IdJoueur
-JOIN P17_Joueur J2 ON MS.IdJ2.IdJoueur;
+JOIN P17_Joueur J2 ON MS.IdJ2=J2.IdJoueur;
 
 --Jointure Externe left join 
 SELECT MS.IdMatch, J1.JNom, J2.JNom, SMS.ScoreFinalJ1, SMS.ScoreFinalJ2
@@ -66,7 +66,7 @@ LEFT JOIN P17_Score_MatchSimple SMS ON SMS.IdMatch = MS.IdMatch;
 --Produit cartesien + restriction
 SELECT MS.IdMatch, J1.JNom, J2.JNom,
        SMS.ScoreFinalJ1, SMS.ScoreFinalJ2
-FROM MatchSimple MS, Joueur J1, Joueur J2, ScoreMatchSimple SMS
+FROM P17_MatchSimple MS, P17_Joueur J1, P17_Joueur J2, P17_Score_MatchSimple SMS
 WHERE MS.IdMatch = SMS.IdMatch
   AND MS.IdJ1 = J1.IdJoueur
   AND MS.IdJ2 = J2.IdJoueur;
@@ -139,7 +139,7 @@ WHERE IdJoueur IN (
     SELECT IdJ1 FROM P17_MatchSimple MS JOIN P17_TOURNOI T ON T.IdTournoi = MS.IdTournoi
     WHERE T.TPays = 'France'
     UNION
-    SELECT IdJ2 FROM P17_MatchSimple MS JOIN P17_TOURNOITournoi T ON T.IdTournoi = MS.IdTournoi
+    SELECT IdJ2 FROM P17_MatchSimple MS JOIN P17_Tournoi T ON T.IdTournoi = MS.IdTournoi
     WHERE T.TPays = 'France'
 );
 
@@ -150,11 +150,11 @@ SELECT
     J.JPrenom,
     (SELECT COUNT(*)
         FROM P17_MatchSimple MS
-        WHERE MS.IdJ1 = J.IdJoueur
+        WHERE MS.IdJ1 = J.IdJoueur OR MS.IdJ2 = J.IdJoueur
     ) AS NbMatchs
 FROM P17_Joueur J;
 
---D/ Trouver le nom et prénom du joueur ayant le plus grand nombre de victoires en match simple
+--D/ Trouver le nom et prénom du joueur ayant le score maximal de sets en match simple
  SELECT
     JNom,
     JPrenom
@@ -167,14 +167,14 @@ WHERE
         FROM
             P17_MatchSimple ms
         INNER JOIN
-            P17_ScoreMatchSimple sms ON ms.IdMatch = sms.IdMatch
+           P17_Score_MatchSimple sms ON ms.IdMatch = sms.IdMatch
         WHERE
             sms.ScoreFinalJ1 = (
                 -- Sous trouve le score final maximal 
                 SELECT
                     MAX(ScoreFinalJ1)
                 FROM
-                    ScoreMatchSimple
+                   P17_Score_MatchSimple
             )
    );
 
@@ -193,7 +193,7 @@ WHERE
             P17_MatchSimple ms
         WHERE
             -- 1.Le match appartient au tournoi donné 
-            ms.IdTournoi = [ID_DU_TOURNOI]
+            ms.IdTournoi = 10
             
             -- 2. Le joueur 'j' est impliqué dans ce match
             AND (ms.IdJ1 = j.IdJoueur OR ms.IdJ2 = j.IdJoueur) 
@@ -203,8 +203,8 @@ WHERE
 --/F Trouver les matchs où le score du joueur 1 est supérieur à n’importe quel score de joueur 2.
 SELECT IdMatch, IdJ1, ScoreJ1
 FROM P17_MatchSimple
-WHERE ScoreJ1 > ANY (
-    SELECT ScoreJ2 FROM MatchSimple
+WHERE ScoreJ1 > ALL (
+    SELECT ScoreJ2 FROM P17_MatchSimple
 );
 
 --/G Trouver les tournois se finissent apres date de debut des tournoi de chine 
@@ -250,36 +250,36 @@ SELECT
     JNom,
     JPrenom
 FROM
-    Joueur
+    P17_Joueur
 WHERE
     IdJoueur IN (
         -- Liste de tous les joueurs  des matchs à Paris
         SELECT
             IdJ1
         FROM
-            MatchSimple
+            P17_MatchSimple
         WHERE
             IdTournoi IN (
                 SELECT
                     IdTournoi
                 FROM
-                    Tournoi
+                    P17_Tournoi
                 WHERE
-                    TVille = 'Paris'
+                    TVille = 'Chine'
             )
         UNION
         SELECT
             IdJ2
         FROM
-            MatchSimple
+            P17_MatchSimple
         WHERE
             IdTournoi IN (
                 SELECT
                     IdTournoi
                 FROM
-                    Tournoi
+                    P17_Tournoi
                 WHERE
-                    TVille = 'Paris'
+                    TVille = 'Chine'
             )
     );
 
@@ -300,32 +300,32 @@ SELECT
         (
             SELECT MAX(Score)
             FROM (
-                SELECT sms.ScoreJ1Set1 AS Score FROM P17_Score_MatchSimple sms WHERE ms.IdJ1 = 10
+                SELECT sms.ScoreJ1Set1 AS Score FROM P17_Score_MatchSimple sms WHERE ms.IdJ1 = 1
                 UNION ALL
-                SELECT sms.ScoreJ1Set2 AS Score FROM P17_Score_MatchSimple e sms WHERE ms.IdJ1 =10
+                SELECT sms.ScoreJ1Set2 AS Score FROM P17_Score_MatchSimple sms WHERE ms.IdJ1 =1
                 UNION ALL
-                SELECT sms.ScoreJ1Set3 AS Score FROM P17_Score_MatchSimple  sms WHERE ms.IdJ1 =10
+                SELECT sms.ScoreJ1Set3 AS Score FROM P17_Score_MatchSimple  sms WHERE ms.IdJ1 =1
                 UNION ALL
-                SELECT sms.ScoreJ1Set4 AS Score FROM P17_Score_MatchSimple  sms WHERE ms.IdJ1 =10
+                SELECT sms.ScoreJ1Set4 AS Score FROM P17_Score_MatchSimple  sms WHERE ms.IdJ1 =1
                 UNION ALL
-                SELECT sms.ScoreJ1Set5 AS Score FROM P17_Score_MatchSimple  sms WHERE ms.IdJ1 =10
+                SELECT sms.ScoreJ1Set5 AS Score FROM P17_Score_MatchSimple  sms WHERE ms.IdJ1 =1
                 UNION ALL
-                SELECT sms.ScoreJ2Set1 AS Score FROM P17_Score_MatchSimple  sms WHERE ms.IdJ2 =10
+                SELECT sms.ScoreJ2Set1 AS Score FROM P17_Score_MatchSimple  sms WHERE ms.IdJ2 =1
                 UNION ALL
-                SELECT sms.ScoreJ2Set2 AS Score FROM P17_Score_MatchSimple  sms WHERE ms.IdJ2=10
+                SELECT sms.ScoreJ2Set2 AS Score FROM P17_Score_MatchSimple  sms WHERE ms.IdJ2=1
                 UNION ALL
-                SELECT sms.ScoreJ2Set3 AS Score FROM P17_Score_MatchSimple  sms WHERE ms.IdJ2 = 10
+                SELECT sms.ScoreJ2Set3 AS Score FROM P17_Score_MatchSimple  sms WHERE ms.IdJ2 = 1
                 UNION ALL
-                SELECT sms.ScoreJ2Set4 AS Score FROM P17_Score_MatchSimple e sms WHERE ms.IdJ2 =10
+                SELECT sms.ScoreJ2Set4 AS Score FROM P17_Score_MatchSimple sms WHERE ms.IdJ2 =1
                 UNION ALL
-                SELECT sms.ScoreJ2Set5 AS Score FROM P17_Score_MatchSimple  sms WHERE ms.IdJ2 =10
+                SELECT sms.ScoreJ2Set5 AS Score FROM P17_Score_MatchSimple  sms WHERE ms.IdJ2 =1
             ) AS TousLesScoresSets
         )
     ) AS ScoreMaximalSet
 FROM
-    MatchSimple ms
+    P17_MatchSimple ms
 WHERE
-    ms.IdJ1 =10 OR ms.IdJ2 = 10;
+    ms.IdJ1 =1 OR ms.IdJ2 = 1;
 
 
 
@@ -372,14 +372,16 @@ SELECT
     IdTournoi,
     COUNT(IdMatch) AS NombreDeMatchs
 FROM
-    MatchSimple
+    P17_MatchSimple
 GROUP BY
     IdTournoi
 HAVING
-    COUNT(IdMatch) >= 5; 
+    COUNT(IdMatch) >= 2; 
 
 -------------9-----------------
+
 --Trouver toutes les paires de joueurs qui ont formé une équipe de double (Équipe A ou Équipe B) dans un match donnéSELECT DISTINCT
+SELECT DISTINCT
     MD.IdMatch,
     JA1.JNom AS NomJoueurA1,
     JA1.JPrenom AS PrenomJoueurA1,
@@ -387,12 +389,12 @@ HAVING
     JA2.JPrenom AS PrenomJoueurA2,
     'Equipe A' AS Role
 FROM
-    MatchDouble MD
+    P17_MatchDouble MD
 INNER JOIN
-    Joueur JA1 ON MD.IdJoueurA1 = JA1.IdJoueur -- Auto-jointure 1 : Récupérer le nom du Joueur A1
+    P17_Joueur JA1 ON MD.IdJoueurA1 = JA1.IdJoueur -- Auto-jointure 1 : Récupérer le nom du Joueur A1
 INNER JOIN
-    Joueur JA2 ON MD.IdJoueurA2 = JA2.IdJoueur -- Auto-jointure 2 : Récupérer le nom du Joueur A2
-UNION ALL
+    P17_Joueur  JA2 ON MD.IdJoueurA2 = JA2.IdJoueur -- Auto-jointure 2 : Récupérer le nom du Joueur A2
+UNION ALL 
 -- Ajoutez l'équipe B de la même manière pour lister toutes les paires
 SELECT DISTINCT
     MD.IdMatch,
@@ -402,13 +404,13 @@ SELECT DISTINCT
     JB2.JPrenom AS PrenomJoueurB2,
     'Equipe B' AS Role
 FROM
-    MatchDouble MD
+    P17_MatchDouble MD
 INNER JOIN
-    Joueur JB1 ON MD.IdJoueurB1 = JB1.IdJoueur -- Auto-jointure 3 : Récupérer le nom du Joueur B1
+    P17_Joueur JB1 ON MD.IdJoueurB1 = JB1.IdJoueur --Récupérer le nom du Joueur B1
 INNER JOIN
-    Joueur JB2 ON MD.IdJoueurB2 = JB2.IdJoueur -- Auto-jointure 4 : Récupérer le nom du Joueur B2
+    P17_Joueur JB2 ON MD.IdJoueurB2 = JB2.IdJoueur --Récupérer le nom du Joueur B2
 ORDER BY
-    IdMatch;
+    IdMatch ;
 
 
 -----------10-------------------------------
@@ -425,7 +427,7 @@ SELECT
     ) AS ScoreMoyenParCategorie
 FROM
     P17_MatchSimple ms
-INNER JOIN ScoreMatchSimple sms ON ms.IdMatch = sms.IdMatch;
+INNER JOIN P17_Score_MatchSimple sms ON ms.IdMatch = sms.IdMatch;
 
 
 --Afficher, pour chaque tournoi, le nom du tournoi qui a eu lieu immédiatement avant lui
@@ -447,14 +449,14 @@ ORDER BY
 SELECT
     JNom,
     JPrenom,
-    JCategorie,
+    Jsexe,
     
     -- DENSE_RANK attribue un rang, sans sauter de numéro en cas d'égalité
     DENSE_RANK() OVER (
-        PARTITION BY JCategorie -- Le rang est réinitialisé pour chaque catégorie (DH, DF)
+        PARTITION BY JSEXE -- Le rang est réinitialisé pour chaque catégorie (DH, DF)
         ORDER BY JNom ASC       --  Le classement se fait par ordre alphabétique du nom
     ) AS RangAlphabetique
 FROM
     P17_Joueur
 ORDER BY
-    JCategorie, RangAlphabetique;
+    Jsexe, RangAlphabetique;
