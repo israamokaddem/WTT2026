@@ -17,7 +17,7 @@ JOIN P17_Joueur J2 ON J2.IdJoueur = ms.IdJ2 ;
 --Une vue qui recupere les scores des matchs simples , leurs joueurs par le nom et prenom .
 --Cette vue permet a l'utilisateur de savoir qui joue dans un match par le nom plutot que le Id vu qu' il a pas acces au tableau jouer il ne saura 
 --pas qui joue 
-CREATE VIEW P17_VueMatchScoreS AS
+CREATE VIEW P17_VueMatchScoreSimples AS
 SELECT 
     ms.IdMatch,
     J1.JNom || '' '' ||  J1.JPrenom AS Joueur1 ,
@@ -37,7 +37,7 @@ JOIN P17_Joueur J2 ON J2.IdJoueur = ms.IdJ2
 JOIN P17_Score_MatchSimple sms ON sms.IdMatch = ms.IdMatch;
 
 --le nombre de match jouees par chaque joueur  et gagnes 
-CREATE VIEW P17_VueStatsJoueurS AS
+CREATE VIEW P17_VueStatJoueurS AS
 SELECT 
     j.IdJoueur,
     j.JNom,
