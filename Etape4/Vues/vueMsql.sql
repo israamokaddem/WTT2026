@@ -15,10 +15,10 @@ SELECT
     J1.JNom + ' ' + J1.JPrenom AS Joueur1,
     J2.JNom + ' ' + J2.JPrenom AS Joueur2
 FROM P17_MatchSimple ms
-JOIN P17_Tournoi T ON T.IdMatch = ms.IdMatch
+JOIN P17_Tournoi T ON T.IdTournoi = ms.IdTournoi
 JOIN P17_Joueur J1 ON J1.IdJoueur = ms.IdJ1
 JOIN P17_Joueur J2 ON J2.IdJoueur = ms.IdJ2;
-GO
+
 
 /*
 --------------------------------------------------------------------------------
@@ -46,7 +46,7 @@ FROM P17_MatchSimple ms
 JOIN P17_Joueur J1 ON J1.IdJoueur = ms.IdJ1
 JOIN P17_Joueur J2 ON J2.IdJoueur = ms.IdJ2
 JOIN P17_Score_MatchSimple sms ON sms.IdMatch = ms.IdMatch;
-GO
+
 
 /*
 --------------------------------------------------------------------------------
@@ -56,7 +56,7 @@ Cette vue calcule le nombre de matchs joués et gagnés par chaque joueur.
 - NbVictoires : nombre de matchs remportés
 --------------------------------------------------------------------------------
 */
-CREATE VIEW P17_VueStatJoueurS AS
+CREATE VIEW  P17_VueStatJoueurS AS
 SELECT 
     j.IdJoueur,
     j.JNom,
@@ -74,4 +74,4 @@ FROM P17_Joueur j
 LEFT JOIN P17_MatchSimple ms
     ON j.IdJoueur = ms.IdJ1 OR j.IdJoueur = ms.IdJ2
 GROUP BY j.IdJoueur, j.JNom, j.JPrenom, j.JPays;
-GO
+

@@ -13,7 +13,7 @@ DROP TRIGGER IF EXISTS P17_trg_Compteur_Matchs ON P17_MatchSimple;
 -- 2. SUPPRESSION DES VUES
 --------------------------------------------------------------------------------
 
-DROP VIEW IF EXISTS P17_VueDetailMatchS;
+DROP VIEW IF EXISTS P17_VueDetailMatchS ;
 DROP VIEW IF EXISTS P17_VueMatchScoreSimples;
 DROP VIEW IF EXISTS P17_VueStatJoueurS;
 
@@ -43,9 +43,7 @@ DROP FUNCTION IF EXISTS P17_MettreAJourNbMatchs();
 DROP TABLE IF EXISTS P17_Score_MatchSimple CASCADE;
 DROP TABLE IF EXISTS P17_Score_MatchDouble CASCADE;
 
--- Note : J'ajoute la table P17_StatistiquesJoueur qui est référencée par votre trigger,
--- même si elle n'est pas dans votre script de création.
-DROP TABLE IF EXISTS P17_StatistiquesJoueur CASCADE;
+
 
 -- Tables de matchs (dépendent des joueurs et des tournois)
 DROP TABLE IF EXISTS P17_MatchSimple CASCADE;

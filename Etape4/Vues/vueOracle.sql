@@ -15,7 +15,7 @@ SELECT
     J1.JNom || ' ' || J1.JPrenom AS Joueur1,
     J2.JNom || ' ' || J2.JPrenom AS Joueur2
 FROM P17_MatchSimple ms
-JOIN P17_Tournoi T ON T.IdMatch = ms.IdMatch
+JOIN P17_Tournoi T ON T.IdTournoi = ms.IdTournoi
 JOIN P17_Joueur J1 ON J1.IdJoueur = ms.IdJ1
 JOIN P17_Joueur J2 ON J2.IdJoueur = ms.IdJ2;
 

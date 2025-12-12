@@ -10,10 +10,10 @@ SELECT
     T.TNom AS Tournoi ,
     T.Tville AS Ville ,
     T.Tpays As Pays ,
-    J1.JNom || '' '' || J1.JPrenom AS Joueur1 ,
-    J2.JNom || '' '' ||   J2.JPrenom AS Joueur2 
+    J1.JNom ||' ' || J1.JPrenom AS Joueur1 ,
+    J2.JNom || ' ' || J2.JPrenom AS Joueur2 
 FROM P17_MatchSimple ms 
-JOIN P17_Tournoi T ON T.IdMatch = ms.IdMatch
+JOIN P17_Tournoi T ON T.IdTournoi = ms.IdTournoi
 JOIN P17_Joueur J1 ON J1.IdJoueur = ms.IdJ1
 JOIN P17_Joueur J2 ON J2.IdJoueur = ms.IdJ2 ;
    
@@ -24,8 +24,8 @@ JOIN P17_Joueur J2 ON J2.IdJoueur = ms.IdJ2 ;
 CREATE VIEW P17_VueMatchScoreSimples AS
 SELECT 
     ms.IdMatch,
-    J1.JNom || '' '' ||  J1.JPrenom AS Joueur1 ,
-    J2.JNom || '' '' ||   J2.JPrenom AS Joueur2 
+    J1.JNom || ' '||  J1.JPrenom AS Joueur1 ,
+    J2.JNom || ' ' ||   J2.JPrenom AS Joueur2 ,
     sms.ScoreJ1Set1, sms.ScoreJ2Set1,
     sms.ScoreJ1Set2, sms.ScoreJ2Set2,
     sms.ScoreJ1Set3, sms.ScoreJ2Set3,
@@ -35,7 +35,7 @@ SELECT
     sms.ScoreJ1Set7, sms.ScoreJ2Set7,
     sms.ScoreFinalJ1,
     sms.ScoreFinalJ2
-FROM MatchSimple ms
+FROM P17_MatchSimple ms
 JOIN P17_Joueur J1 ON J1.IdJoueur = ms.IdJ1
 JOIN P17_Joueur J2 ON J2.IdJoueur = ms.IdJ2
 JOIN P17_Score_MatchSimple sms ON sms.IdMatch = ms.IdMatch;
@@ -57,7 +57,9 @@ SELECT
     ) AS NbVictoires
 FROM P17_Joueur j
 LEFT JOIN P17_MatchSimple ms 
-    ON j.IdJoueur = ms.IdJ1 OR j.IdJoueur = ms.IdJ2 ;
+    ON j.IdJoueur = ms.IdJ1 OR j.IdJoueur = ms.IdJ2 
+GROUP BY j.IdJoueur, j.JNom, j.JPrenom, j.JPays ;
+
 
 /*-----------------------------------------------------------------------------------------------------------------
                                   --  Procedure ,fonctions 
@@ -90,7 +92,7 @@ $$ LANGUAGE plpgsql ;
 --2 Déterminer l'identifiant du joueur vainqueur d'un match simple (MS).
 -- Paramètre d'entrée: idm (INTEGER) = L'identifiant du match simple 
 -- Valeur de retour: INTEGER = L'identifiant du joueur vainqueur (IdJoueur).
-CREATE OR REPLACE FUNCTION P17_VainqueurDuMatchS( idm INTEGER ) RETURN INTEGER AS $$
+CREATE OR REPLACE FUNCTION P17_VainqueurDuMatchS(idm INTEGER) RETURNS INTEGER AS $$
 DECLARE
     -- Déclaration d'une variable locale pour stocker le résultat de la requête (l'Id du vainqueur).
     Idj INTEGER ;
@@ -122,7 +124,7 @@ $$ LANGUAGE plpgsql ;
 
 
 --3 Récupérer l'ensemble des joueurs classés dans les catégories féminines
-CREATE OR REPLACE FUNCTION P17_JoueursFemmes()
+CREATE OR REPLACE FUNCTION P17_JoueursFemmes() 
 --La fonction retourne un ensemble de lignes de TABLE
 RETURNS TABLE (
     IdJoueur INTEGER,
@@ -170,7 +172,7 @@ BEGIN
     IF pays_cible IS NULL 
     THEN
         RAISE EXCEPTION 'Le paramètre pays_cible ne peut pas être NULL.';
-    END IF
+    END IF;
     
     --Vérification de l'existence de données pour le pays cible
     IF NOT EXISTS (SELECT 1 FROM P17_Joueur WHERE JPays = pays_cible) 

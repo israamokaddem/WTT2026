@@ -1,9 +1,4 @@
--- ***************************************************************
--- FICHIER 1 : SCRIPT DE SUPPRESSION (drop.sql) pour MySQL
--- ***************************************************************
 
--- Désactive temporairement la vérification des clés étrangères.
--- Ceci permet de supprimer les tables dans n'importe quel ordre sans erreur de dépendance.
 SET FOREIGN_KEY_CHECKS = 0;
 
 --------------------------------------------------------------------------------
@@ -23,7 +18,7 @@ DROP VIEW IF EXISTS P17_VueStatJoueurS;
 
 --------------------------------------------------------------------------------
 -- 3. SUPPRESSION DES FONCTIONS ET PROCÉDURES
--- (La syntaxe MySQL n'exige pas de spécifier les paramètres pour les DROP)
+
 --------------------------------------------------------------------------------
 
 DROP FUNCTION IF EXISTS P17_VainqueurDuMatchS;
@@ -57,6 +52,8 @@ DROP TABLE IF EXISTS P17_StatistiquesJoueur;
 -- Tables Mères
 DROP TABLE IF EXISTS P17_Tournoi;
 DROP TABLE IF EXISTS P17_Joueur;
+
+DROP TABLE IF EXISTS  P17_VueDetailMatchS ;
 
 
 -- Réactive la vérification des clés étrangères.
