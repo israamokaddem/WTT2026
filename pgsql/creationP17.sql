@@ -1,12 +1,7 @@
-DROP TABLE IF EXISTS  P17_Score_MatchDouble CASCADE;
-DROP TABLE IF EXISTS P17_Score_MatchSimple CASCADE;
-DROP TABLE IF EXISTS P17_MatchDouble CASCADE;
-DROP TABLE IF EXISTS P17_MatchSimple CASCADE;
-DROP TABLE IF EXISTS P17_TOURNOI CASCADE;
-DROP TABLE IF EXISTS P17_Joueur CASCADE;
+
 
 ---Table Joueur---------
-CREATE TABLE P17_Joueur(
+CREATE TABLE IF NOT EXISTS P17_Joueur(
     IdJoueur INT PRIMARY KEY,
     Jnom Varchar(50) NOT NULL,
     Jprenom Varchar(50) NOT NULL,
@@ -14,7 +9,7 @@ CREATE TABLE P17_Joueur(
     Jsexe CHAR(1) NOT NULL CHECK (Jsexe IN ('h', 'f'))
 );
 
-CREATE TABLE P17_TOURNOI(
+CREATE TABLE IF NOT EXISTS  P17_TOURNOI(
     IdTournoi Int PRIMARY KEY ,
     Tnom varchar(100) NOT NULL,
     Tville VARCHAR(50) NOT NULL,
@@ -23,7 +18,7 @@ CREATE TABLE P17_TOURNOI(
     DateFin DATE NOT NULL
 );
 
-CREATE TABLE P17_MatchSimple(
+CREATE TABLE IF NOT EXISTS  P17_MatchSimple(
     IdMatch  INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     IdTournoi INT NOT NULL,
     -- Tous les matchs d'un tournoi se font dans au meme endroit ,on peut recuperer l'addresse du match par son tournoi 
@@ -39,7 +34,7 @@ CREATE TABLE P17_MatchSimple(
  
 );
 
-CREATE TABLE P17_MatchDouble(
+CREATE TABLE IF NOT EXISTS  P17_MatchDouble(
     IdMatch INT GENERATED ALWAYS AS IDENTITY  PRIMARY KEY,
     IdTournoi INT NOT NULL,
     IdJoueurA1 INT NOT NULL,
@@ -59,7 +54,7 @@ CREATE TABLE P17_MatchDouble(
 
  );
 
- CREATE TABLE P17_Score_MatchSimple (
+ CREATE TABLE IF NOT EXISTS P17_Score_MatchSimple (
     IdMatch INT  PRIMARY KEY,
     -- Matchs au meilleur des 7 sets (Contender est souvent meilleur des 5, mais on garde 7 pour les Champions)
     ScoreJ1Set1 INT NOT NULL CHECK(ScoreJ1Set1 <= 11 OR ScoreJ1Set1 >= 10), -- Ajustement pour les 10-12, 12-10, etc.
@@ -82,7 +77,7 @@ CREATE TABLE P17_MatchDouble(
      FOREIGN KEY (IdMatch) REFERENCES P17_MatchSimple(IdMatch) ON DELETE CASCADE
 );
  
- CREATE TABLE P17_Score_MatchDouble (
+ CREATE TABLE IF NOT EXISTS P17_Score_MatchDouble (
     IdMatchDouble INT  PRIMARY KEY, 
 
     -- Les scores de set peuvent dépasser 11 si égalité (12-10, 13-11, etc.)

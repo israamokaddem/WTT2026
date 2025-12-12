@@ -1,16 +1,5 @@
-DROP TABLE IF EXISTS P17_Score_MatchSimple;
-DROP TABLE IF EXISTS P17_Score_MatchDouble;
-
-# Suppression des tables de matchs
-DROP TABLE IF EXISTS P17_MatchSimple;
-DROP TABLE IF EXISTS P17_MatchDouble;
-
-# Suppression des tables principales
-DROP TABLE IF EXISTS P17_Tournoi;
-DROP TABLE IF EXISTS P17_Joueur;
-
 # --------------------- TABLE JOUEUR ---------------------
-CREATE TABLE P17_Joueur(
+CREATE TABLE IF NOT EXISTS P17_Joueur(
     IdJoueur INT AUTO_INCREMENT PRIMARY KEY,
     Jnom VARCHAR(50) NOT NULL,
     Jprenom VARCHAR(50) NOT NULL,
@@ -19,7 +8,7 @@ CREATE TABLE P17_Joueur(
 );
 
 # --------------------- TABLE TOURNOI ---------------------
-CREATE TABLE P17_Tournoi(
+CREATE TABLE  IF NOT EXISTS P17_Tournoi(
     IdTournoi INT AUTO_INCREMENT PRIMARY KEY,
     Tnom VARCHAR(50) NOT NULL,
     Tville VARCHAR(50) NOT NULL,
@@ -29,7 +18,7 @@ CREATE TABLE P17_Tournoi(
 );
 
 # --------------------- TABLE MATCH SIMPLE ---------------------
-CREATE TABLE P17_MatchSimple(
+CREATE TABLE  IF NOT EXISTS  P17_MatchSimple(
     IdMatch INT AUTO_INCREMENT PRIMARY KEY,
     IdTournoi INT NOT NULL,
     IdJ1 INT NOT NULL,
@@ -44,7 +33,7 @@ CREATE TABLE P17_MatchSimple(
 );
 
 # --------------------- TABLE MATCH DOUBLE ---------------------
-CREATE TABLE P17_MatchDouble(
+CREATE TABLE  IF NOT EXISTS  P17_MatchDouble(
     IdMatch INT AUTO_INCREMENT PRIMARY KEY,
     IdTournoi INT NOT NULL,
     IdJoueurA1 INT NOT NULL,
@@ -63,7 +52,7 @@ CREATE TABLE P17_MatchDouble(
 );
 
 # --------------------- TABLE SCORE MATCH SIMPLE ---------------------
-CREATE TABLE P17_Score_MatchSimple(
+CREATE TABLE  IF NOT EXISTS P17_Score_MatchSimple(
     IdMatch INT PRIMARY KEY,
 
     ScoreJ1Set1 INT NOT NULL,
@@ -94,7 +83,7 @@ CREATE TABLE P17_Score_MatchSimple(
 );
 
 # --------------------- TABLE SCORE MATCH DOUBLE (SANS CHECK) ---------------------
-CREATE TABLE P17_Score_MatchDouble(
+CREATE TABLE  IF NOT EXISTS  P17_Score_MatchDouble(
     IdMatch INT PRIMARY KEY,
 
     ScoreEquipeASet1 INT NOT NULL,
